@@ -41,6 +41,35 @@ All patch releases for each dot minor release should be API compatible, and safe
 any changes to expected behavior are noted in the release notes that follow.
 
 
+[v2.13.1]
+=== Version 2.13.1 (3 December 2026)
+
+Version 2.13.1 is a maintenance release for the Go SDK 2.13.
+
+https://pkg.go.dev/github.com/couchbase/gocb/v2@v2.13.1?tab=doc[API Documentation]
+
+==== Fixed Issues
+
+* https://jira.issues.couchbase.com/browse/GOCBC-1899[GOCBC-1899]:
+Fixed an issue where the default SASL mechanisms for `PasswordAuthenticator` were the wrong way round.
+When TLS was not enabled, the SDK authenticated with PLAIN and when TLS was enabled, it used SCRAM.
+The SDK now uses SCRAM when TLS is not enabled, and PLAIN when TLS is enabled.
+Mechanisms set through `SecurityConfig.AllowedSaslMechanisms` are not affected. This was a regression introduced in 2.12.0.
+* https://jira.issues.couchbase.com/browse/GOCBC-1900[GOCBC-1900]:
+Fixed an issue where `Cluster.SetAuthenticator` disabled TLS for new connections when the cluster was connected with TLS but without custom trust settings (for example, using the system trust store).
+`SetAuthenticator` now also returns `ErrInvalidArgument` if the authenticator requires TLS and TLS is not enabled.
+* https://jira.issues.couchbase.com/browse/GOCBC-1932[GOCBC-1932]:
+Fixed an issue where, if opening a bucket failed, an internal lock was not released.
+This could cause later operations -- including operations on any bucket, `Cluster.SetAuthenticator` and `Cluster.Close` -- to hang.
+* https://jira.issues.couchbase.com/browse/GOCBC-1928[GOCBC-1928]:
+In `couchbase2` mode, fixed a panic in non-KV operations when client-side validation failed.
+* https://jira.issues.couchbase.com/browse/GOCBC-1895[GOCBC-1895]:
+Deploying an Eventing function that is already deployed now returns `ErrEventingFunctionDeployed`.
+* https://jira.issues.couchbase.com/browse/GOCBC-1898[GOCBC-1898]:
+Fixed a data race when a KV connection was closed gracefully while its in-flight operations were being drained.
+* https://jira.issues.couchbase.com/browse/GOCBC-1923[GOCBC-1923]:
+Eventing request durations are now recorded in application telemetry.
+
 [v2.13.0]
 === Version 2.13.0 (7 October 2026)
 
