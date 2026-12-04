@@ -17,5 +17,5 @@ set-sdk-version:
 		go mod tidy
 
 lint:
-	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.13
+	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15
 	golangci-lint run -v
