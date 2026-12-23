@@ -53,7 +53,7 @@ but the complete set of discussion docs for the SDK is listed and linked below:
 ** xref:concept-docs:analytics-for-sdk-users.adoc[Analytics]
 ** xref:concept-docs:understanding-views.adoc[Map Reduce Views]
 ** xref:concept-docs:n1ql-query.adoc[Query]
-** xref:concept-docs:full-text-search-overview.adoc[Search]
+** xref:concept-docs:full-text-search-overview.adoc[Full-Text Search]
 * xref:concept-docs:sdk-user-management-overview.adoc[User Management]
 ** xref:concept-docs:certificate-based-authentication.adoc[Cert Auth]
 ** xref:concept-docs:rbac.adoc[RBAC]
