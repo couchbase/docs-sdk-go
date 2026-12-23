@@ -25,3 +25,6 @@
 // lambda
 :lambda: function literal
 :intro-lambda: pass:q[a `function literal`]
+
+// binary documents
+:binary-transactions-version: 8.0
