@@ -56,6 +56,21 @@ func ExampleTransactionsConfig() {
 	throwaway(opts)
 }
 
+func ExampleTransactions_configPerTransaction() {
+	initTransactions(func(cluster *gocb.Cluster, collection *gocb.Collection) {
+		// tag::config-per-transaction[]
+		result, err := cluster.Transactions().Run(func(ctx *gocb.TransactionAttemptContext) error {
+			// Your transaction logic
+			return nil
+		}, &gocb.TransactionOptions{
+			DurabilityLevel: gocb.DurabilityLevelPersistToMajority,
+		})
+		// end::config-per-transaction[]
+		throwaway(err)
+		throwaway(result)
+	})
+}
+
 func ExampleTransactions_create() {
 	initTransactions(func(cluster *gocb.Cluster, collection *gocb.Collection) {
 		// tag::create[]
