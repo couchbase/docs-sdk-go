@@ -19,9 +19,6 @@ func Example_changePassword() {
 		panic(err)
 	}
 
-	bucket := cluster.Bucket("travel-sample")
-	collection := bucket.Scope("inventory").Collection("airline")
-
 	// Change the current user's password.
 	userMgr := cluster.Users()
 
@@ -30,7 +27,12 @@ func Example_changePassword() {
 		panic(err)
 	}
 
-	// Reconnect your client
+	// Close the connection that uses the old password
+	if err := cluster.Close(nil); err != nil {
+		panic(err)
+	}
+
+	// Connect again with the new password
 	opts = gocb.ClusterOptions{
 		Authenticator: gocb.PasswordAuthenticator{
 			Username: "Administrator",
@@ -44,7 +46,8 @@ func Example_changePassword() {
 	}
 	fmt.Println("Successfully changed the user's password")
 
-	// Perform an operation with the newly authenticated user
+	// Perform an operation with the new connection
+	collection := cluster.Bucket("travel-sample").Scope("inventory").Collection("airline")
 	_, err = collection.Get("airline_10", nil)
 	if err != nil {
 		panic(err)
