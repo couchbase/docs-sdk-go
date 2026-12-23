@@ -92,6 +92,7 @@ include::devguide:example$go/custom-logging_test.go[tag=creation]
 
 All of the SDK's log messages at Debug level and above now go through your logger to standard output, as JSON.
 To include the more detailed messages, set `Level` to `levelTrace`.
+In the output, `slog` labels them `DEBUG-4`.
 
 
 
