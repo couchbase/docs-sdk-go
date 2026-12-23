@@ -7,7 +7,7 @@
 // API refs
 :bucket-api-reference: pass:q[BucketManager -- https://pkg.go.dev/github.com/couchbase/gocb/v2?tab=doc#Cluster.Buckets[`Cluster.Buckets()`]]
 :user-api-reference: pass:q[UserManager -- https://pkg.go.dev/github.com/couchbase/gocb/v2?tab=doc#Cluster.Users[`Cluster.Users()`]]
-:query-api-reference: pass:q[QueryIndexManager -- https://pkg.go.dev/github.com/couchbase/gocb/v2?tab=doc#Cluster.QueryIndexes[`Cluster.QueryIndexes()`]]
+:query-api-reference: pass:q[CollectionQueryIndexManager -- https://pkg.go.dev/github.com/couchbase/gocb/v2?tab=doc#Collection.QueryIndexes[`Collection.QueryIndexes()`]]
 :analytics-api-reference: pass:q[AnalyticsIndexManager -- https://pkg.go.dev/github.com/couchbase/gocb/v2?tab=doc#Cluster.AnalyticsIndexes[`Cluster.AnalyticsIndexes()`]]
 :search-api-reference: pass:q[SearchIndexManager -- https://pkg.go.dev/github.com/couchbase/gocb/v2?tab=doc#Cluster.SearchIndexes[`Cluster.SearchIndexes()`]]
 :collection-api-reference: pass:q[CollectionManager -- https://pkg.go.dev/github.com/couchbase/gocb/v2?tab=doc#Bucket.Collections[`Bucket.Collections()`]]
@@ -161,18 +161,22 @@ include::{version-common}@sdk:shared:partial$flush-info-pars.adoc[tag=index-mana
 
 === QueryIndexManager
 
-The `QueryIndexManager` interface contains the means for managing indexes used for queries.
-It can be instantiated through the `Cluster.QueryIndexes()` method.
+The `CollectionQueryIndexManager` interface contains the means for managing the query indexes on a collection.
+It can be instantiated through the `Collection.QueryIndexes()` method.
 
 [source,golang]
 ----
 include::devguide:example$go/query-index-manager_test.go[tag=creating-index-mgr,indent=0]
 ----
 
+The manager works on the indexes of one collection.
+To manage the indexes on another collection, call `QueryIndexes()` on that collection.
+
+The xref:project-docs:compatibility.adoc#interface-stability[stability level] of this API is Uncommitted.
+
 include::{version-common}@sdk:shared:partial$flush-info-pars.adoc[tag=query-index-manager-intro]
 
-The example below shows how to create a simple primary index, restricted to a named scope and collection, by calling the `CreatePrimaryIndex()` function.
-Note that you cannot provide a named scope or collection separately, both must be set for the `QueryIndexManager` to create an index on the relevant keyspace path. 
+The example below shows how to create a simple primary index on the collection, by calling the `CreatePrimaryIndex()` function.
 
 .Creating a primary index
 
@@ -197,7 +201,6 @@ include::devguide:example$go/query-index-manager_test.go[tag=secondary,indent=0]
 ----
 
 The `CreateIndex()` function requires an index name to be provided, along with the fields to create the index on.
-Like the _primary_ index, you can restrict a _secondary_ index to a named scope and collection by passing some options.
 
 Indexes can easily take a long time to build if they contain a lot of documents.
 In these situations, it is more ideal to build indexes in the background.
