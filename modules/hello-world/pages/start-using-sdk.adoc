@@ -356,6 +356,8 @@ There is no relationship between collections in different scopes.
 Each collection belongs to just one scope and
 a collection's name is unique within the scope.
 
+include::{version-common}@sdk:shared:partial$start-using-sdk.adoc[tag=collection-limits]
+
 
 More details can be found on the xref:concept-docs:data-model.adoc[Data Model page].
 // The xref:student-record-developer-tutorial.adoc[Student Records Tutorial] gives an introduction to data modeling in a document database alongside using the {name-sdk}.

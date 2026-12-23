@@ -308,6 +308,8 @@ include::devguide:example$go/kv-range-scan_test.go[tag=range_scan_all_document_i
 It is possible to perform scoped key-value operations on named xref:{version-server}@server:learn:data/scopes-and-collections.adoc[`Collections`] _with Couchbase Server release 7.0_ onwards.
 See the https://pkg.go.dev/github.com/couchbase/gocb/v2#Collection[API docs] for more information.
 
+include::{version-common}@sdk:shared:partial$start-using-sdk.adoc[tag=collection-limits]
+
 Here is an example showing an upsert in the `users` collection, which lives in the `travel-sample.tenant_agent_00` keyspace:
 
 [source,go]
