@@ -12,10 +12,13 @@ For a high-level overview of this feature, see xref:concept-docs:encryption.adoc
 [TIP]
 .Native Encryption at Rest
 ====
-Server 8.x (and new Capella Operational clusters) offer xref:server:learn:security/native-encryption-at-rest-overview.adoc[encryption at rest].
-It's a comprehensive way of encrypting all data in a non-ephemeral bucket,
-as well as logs, configuration data, and audit data.
-However, you may prefer the relative simplicity of key management in Field Level Encryption for use cases where there are a limited number of data to be encrypted.
+Couchbase Server Enterprise Edition 8.0 and later can encrypt the data it writes to disk, with no changes to your application.
+xref:server:learn:security/native-encryption-at-rest-overview.adoc[Encryption at rest] covers all data in non-ephemeral buckets, as well as logs, configuration data, and audit data.
+From Server 8.5, it also covers files that the Index, Query, Search, and Eventing Services write to disk, such as index data and temporary query files.
+
+Capella encrypts cluster storage at rest by default, and you can xref:cloud:security:cmek.adoc[manage the keys yourself].
+
+However, you may prefer the relative simplicity of key management in Field Level Encryption for use cases where you only need to encrypt a few fields.
 ====
 
 
