@@ -4,7 +4,7 @@
 :description: Performance, availability, consistency -- balance your priorities, and model your data to achieve these goals.
 :page-toclevels: 2
 // :anyreplica-api: pass:q[https://docs.couchbase.com/sdk-api/couchbase-scala-client/com/couchbase/client/scala/Collection.html#getAnyReplica(id:String,options:com.couchbase.client.scala.kv.GetAnyReplicaOptions):scala.util.Try[com.couchbase.client.scala.kv.GetReplicaResult]
-:anyreplica-api: https://docs.couchbase.com/sdk-api/couchbase-scala-client/com/couchbase/client/scala/Collection.html
+:anyreplica-api: https://pkg.go.dev/github.com/couchbase/gocb/v2#Collection.GetAnyReplica
 
 
 // Note to editors
@@ -172,6 +172,10 @@ or a xref:howtos:subdocument-operations.adoc#reading-sub-documents-from-replicas
 The method can either be one to return the first result returned -- active or replica --
 which is useful if a node is timing out;
 or to return _all_ of the results, for client code to handle any inconsistency, or to build a consensus answer.
+
+By default, when you read a whole document, both methods request the active copy as well as the replicas.
+If the node with the active copy is unavailable when the SDK sends the request -- because it has failed over, or because of a brief interruption --
+the SDK retries the request, using the latest cluster map, until it gets a response or the operation ends.
 
 
 === Preferred Server Group Replica Reads
