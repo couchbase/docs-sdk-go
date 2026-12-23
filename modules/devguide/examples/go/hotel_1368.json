@@ -1,0 +1,33 @@
+{
+  "title": "Ayr (Scotland)",
+  "name": "Enterkine House Hotel",
+  "address": "by Annbank. Ayrshire",
+  "directions": "5 miles off A77, follow B742 to Mossblown then Annbank",
+  "phone": "+44 1292 520580",
+  "tollfree": null,
+  "email": null,
+  "fax": null,
+  "url": "http://www.enterkine.com",
+  "checkin": "2.00pm",
+  "checkout": "11am",
+  "price": "from £100",
+  "geo": {
+    "lat": 55.48034590743372,
+    "lon": -4.51612114906311,
+    "accuracy": "ROOFTOP"
+  },
+  "type": "hotel",
+  "id": 1368,
+  "country": "United Kingdom",
+  "city": "South Ayrshire",
+  "state": null,
+  "reviews": [],
+  "public_likes": ["Georgette Rutherford V", "Ms. Devante Bruen", "Anderson Schmidt", "Mr. Kareem Harvey", "Tessie Shields", "Floyd Bradtke III", "Maurice McDermott", "Michel Franecki", "Laila Ernser"],
+  "vacancy": true,
+  "description": "four star country house hotel situated in 350 acres of woodland estate yet only 10 mins from Prestwick ,Ayr and Troon. Award winning food by Paul Moffat and team",
+  "alias": null,
+  "pets_ok": false,
+  "free_breakfast": true,
+  "free_internet": false,
+  "free_parking": false
+}
