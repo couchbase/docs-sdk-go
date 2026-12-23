@@ -18,6 +18,24 @@ func Example_n1qlQueryVector() {
 	}
 
 	{
+		// #tag::vector-index-rabitq[]
+		statement := "CREATE VECTOR INDEX `color_desc_rabitq` " +
+			"ON `vector-sample`.`color`.`rgb`(`embedding_vector_dot` VECTOR) " +
+			"WITH { \"dimension\": 1536, \"similarity\": \"L2\", \"description\": \"IVF,RaBitQ\" }"
+
+		result, err := cluster.Query(statement, nil)
+		if err != nil {
+			panic(err)
+		}
+
+		// the statement returns no rows, so check for errors
+		if err := result.Err(); err != nil {
+			panic(err)
+		}
+		// #end::vector-index-rabitq[]
+	}
+
+	{
 		// #tag::vector-hyperscale-index[]
 		query := "SELECT d.id, d.question, d.wanted_similar_color_from_search, " +
 			"ARRAY_CONCAT( " +
