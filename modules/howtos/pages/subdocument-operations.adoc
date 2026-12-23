@@ -140,7 +140,8 @@ include::devguide:example$go/subdoc-mutatein_test.go[tag=mutateInInsert, indent=
 
 Dictionary values can also be replaced or removed, and you may combine any multiple Sub-Document operations --
 these are formed into a single command packet, which is then executed atomically on the server.
-You can submit up to 16 operations at a time.
+By default, you can submit up to 16 operations at a time.
+In Couchbase Server 8.5 and later, an administrator can raise this limit for the cluster with the `subdoc_multi_max_paths` setting.
 
 Here's an example of one which replaces one path and removes another.
 
@@ -290,7 +291,8 @@ Multiple Sub-Document operations can be executed at once on the same document, a
 When multiple operations are submitted within the context of a single _LookupIn_ or _MutateIn_ command, the server will execute all the operations with the same version of the document.
 
 NOTE: Unlike _batched operations_ which is simply a way of sending multiple individual operations efficiently on the network, multiple Sub-Document operations are formed into a single command packet, which is then executed atomically on the server.
-You can submit up to 16 operations at a time.
+By default, you can submit up to 16 operations at a time.
+In Couchbase Server 8.5 and later, an administrator can raise this limit for the cluster with the `subdoc_multi_max_paths` setting.
 
 When submitting multiple _mutation_ operations within a single _MutateIn_ command, those operations are considered to be part of a single transaction: if any of the mutation operations fail, the server will logically roll-back any other mutation operations performed within the _MutateIn_, even if those commands would have been successful had another command not failed.
 
