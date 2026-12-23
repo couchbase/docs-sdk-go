@@ -745,7 +745,7 @@ or xref:concept-docs:querying-your-data.adoc[{sqlpp} Queries] from the SDK.
 == Troubleshooting
 
 Below are some tutorial-specific tips for troubleshooting --
-you can find more detailed troubleshooting for connecting to Capella in our xref:howtos:troubleshooting-cloud-connections.adoc[Troubleshooting Cloud Connections] page.
+you can find more detailed troubleshooting for connecting to Capella in our xref:howtos:troubleshooting-cloud-connections.adoc[Troubleshooting Connections] page.
 
 
 === Authentication Error
