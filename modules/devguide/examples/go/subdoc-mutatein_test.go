@@ -30,18 +30,18 @@ func Example_subdocMutatein() {
 		panic(err)
 	}
 
-	var customer123 interface{}
-	b, err := os.ReadFile("customer123.json")
+	var hotel1368 interface{}
+	b, err := os.ReadFile("hotel_1368.json")
 	if err != nil {
 		panic(err)
 	}
 
-	err = json.Unmarshal(b, &customer123)
+	err = json.Unmarshal(b, &hotel1368)
 	if err != nil {
 		panic(err)
 	}
 
-	_, err = collection.Upsert("customer123", customer123, nil)
+	_, err = collection.Upsert("hotel_1368", hotel1368, nil)
 	if err != nil {
 		panic(err)
 	}
@@ -51,7 +51,7 @@ func Example_subdocMutatein() {
 	mops := []gocb.MutateInSpec{
 		gocb.UpsertSpec("fax", "311-555-0151", &gocb.UpsertSpecOptions{}),
 	}
-	upsertResult, err := collection.MutateIn("customer123", mops, &gocb.MutateInOptions{
+	upsertResult, err := collection.MutateIn("hotel_1368", mops, &gocb.MutateInOptions{
 		Timeout: 10050 * time.Millisecond,
 	})
 	if err != nil {
@@ -63,9 +63,9 @@ func Example_subdocMutatein() {
 	// Insert
 	// #tag::mutateInInsert[]
 	mops = []gocb.MutateInSpec{
-		gocb.InsertSpec("purchases.pending", []interface{}{32, true, "None"}, &gocb.InsertSpecOptions{}),
+		gocb.InsertSpec("alt_email", "hotel1368-alt@example.com", &gocb.InsertSpecOptions{}),
 	}
-	insertResult, err := collection.MutateIn("customer123", mops, &gocb.MutateInOptions{})
+	insertResult, err := collection.MutateIn("hotel_1368", mops, &gocb.MutateInOptions{})
 	if err != nil {
 		panic(err)
 	}
@@ -75,10 +75,10 @@ func Example_subdocMutatein() {
 	// Multiple specs
 	// #tag::mutateInMulti[]
 	mops = []gocb.MutateInSpec{
-		gocb.RemoveSpec("addresses.billing", nil),
-		gocb.ReplaceSpec("email", "dougr96@hotmail.com", nil),
+		gocb.RemoveSpec("fax", nil),
+		gocb.ReplaceSpec("email", "hotel1368@example.com", nil),
 	}
-	multiMutateResult, err := collection.MutateIn("customer123", mops, &gocb.MutateInOptions{})
+	multiMutateResult, err := collection.MutateIn("hotel_1368", mops, &gocb.MutateInOptions{})
 	if err != nil {
 		panic(err)
 	}
@@ -95,7 +95,7 @@ func Example_subdocMutatein() {
 			CreatePath: true,
 		}),
 	}
-	createPathUpsertResult, err := collection.MutateIn("customer123", mops, &gocb.MutateInOptions{})
+	createPathUpsertResult, err := collection.MutateIn("hotel_1368", mops, &gocb.MutateInOptions{})
 	if err != nil {
 		panic(err)
 	}
