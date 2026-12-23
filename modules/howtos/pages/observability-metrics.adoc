@@ -34,36 +34,50 @@ A possible report -- in this case for an `EmitInterval` of 10 seconds -- looks l
       "emit_interval_s":10
    },
    "query":{
-      "127.0.0.1":{
+      "query":{
          "total_count":9411,
          "percentiles_us":{
-            "50.0":544.767,
-            "90.0":905.215,
-            "99.0":1589.247,
-            "99.9":4095.999,
-            "100.0":100663.295
+            "50.0":"<= 1000.00",
+            "90.0":"<= 1000.00",
+            "99.0":"<= 2250.00",
+            "99.9":"<= 5062.50",
+            "100.0":"<= 129746.34"
          }
       }
    },
    "kv":{
-      "127.0.0.1":{
+      "get":{
          "total_count":9414,
          "percentiles_us":{
-            "50.0":155.647,
-            "90.0":274.431,
-            "99.0":544.767,
-            "99.9":1867.775,
-            "100.0":574619.647
+            "50.0":"<= 1000.00",
+            "90.0":"<= 1000.00",
+            "99.0":"<= 1000.00",
+            "99.9":"<= 2250.00",
+            "100.0":"<= 656840.84"
+         }
+      },
+      "upsert":{
+         "total_count":3127,
+         "percentiles_us":{
+            "50.0":"<= 1000.00",
+            "90.0":"<= 1000.00",
+            "99.0":"<= 1000.00",
+            "99.9":"<= 2250.00",
+            "100.0":"<= 7593.75"
          }
       }
    }
 }
 ----
 
-Each report contains one object for each service that got used and is further separated on a per-node basis so they can be analyzed in isolation.
+Each report contains an object for each service that got used, and that object contains an object for each operation called on the service.
 
-For each service / host combination, a total amount of recorded requests is reported, as well as percentiles from a histogram in microseconds.
-The meta section on top contains information such as the emit interval in seconds so tooling can later calculate numbers like requests per second.
+For each operation, a total amount of recorded requests is reported, as well as percentiles from a histogram.
+Each percentile is a string that gives the bound of a histogram bucket, in microseconds.
+For example, `+"<= 2250.00"+` means that the latency at that percentile was 2250 microseconds or less.
+The lowest bucket is `+"<= 1000.00"+`, and latencies longer than 2 seconds are reported as `+"> 2216837.82"+`.
+
+The `meta` section contains the emit interval in seconds, so tooling can later calculate numbers like requests per second.
 
 The `LoggingMeter` can be configured using the `LoggingMeterOptions` struct.
 The following table shows the currently available properties:
