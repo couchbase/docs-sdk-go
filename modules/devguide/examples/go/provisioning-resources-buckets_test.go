@@ -35,6 +35,7 @@ func Example_provisioningResourcesBuckets() {
 	// #end::creatingbucketmgr[]
 
 	createBucket(bucketMgr)
+	waitForBucket(cluster)
 	updateBucket(bucketMgr)
 	flushBucket(bucketMgr)
 	removeBucket(bucketMgr)
@@ -57,6 +58,17 @@ func createBucket(bucketMgr *gocb.BucketManager) {
 		panic(err)
 	}
 	// #end::createBucket[]
+}
+
+func waitForBucket(cluster *gocb.Cluster) {
+	// #tag::waitForBucket[]
+	bucket := cluster.Bucket("hello")
+
+	err := bucket.WaitUntilReady(10*time.Second, nil)
+	if err != nil {
+		panic(err)
+	}
+	// #end::waitForBucket[]
 }
 
 func updateBucket(bucketMgr *gocb.BucketManager) {

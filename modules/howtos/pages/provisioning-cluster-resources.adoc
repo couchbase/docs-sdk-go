@@ -79,6 +79,14 @@ The following example creates a "hello" bucket:
 include::devguide:example$go/provisioning-resources-buckets_test.go[tag=createBucket]
 ----
 
+The server creates the bucket in the background.
+Before you use the new bucket, wait until it is ready:
+
+[source,golang,indent=0]
+----
+include::devguide:example$go/provisioning-resources-buckets_test.go[tag=waitForBucket]
+----
+
 We can now get this bucket and update it to enable Flush:
 
 [source,golang,indent=0]
