@@ -29,6 +29,12 @@ Both are also available at the Scope level.
 The former API supports Search queries (`SearchQuery`), while the latter additionally supports the `VectorSearch` added in 7.6.
 Most of this documentation will focus on the former API, as the latter is in @Stability.Volatile status.
 
+The examples search an index called `travel-sample-index`.
+
+:search-index: travel-sample-index
+
+include::{version-common}@sdk:shared:partial$search-index-prerequisites.adoc[]
+
 We will perform a Search query here -- see the <<vector-search>> section for Vector Search examples.
 Here is a simple `MatchQuery` that looks for the text 'swanky' using a defined index:
 
@@ -129,7 +135,7 @@ The `VectorQuery` itself takes the name of the document field that contains embe
 
 (Note that Couchbase itself is not involved in generating the vectors, and these will come from an external source such as an embeddings API.)
 
-Finally we execute the `SearchRequest` against the Search index "travel-sample-index", which has previously been setup to vector index the "vector_field" field.
+Finally we execute the `SearchRequest` against the Search index "vector-index", which has previously been setup to vector index the "vector_field" field.
 
 This happens to be a scoped index so we are using `scope.Search()`.
 If it was a global index we would use `cluster.Search()` instead - see <<Scoped vs Global Indexes>>.
