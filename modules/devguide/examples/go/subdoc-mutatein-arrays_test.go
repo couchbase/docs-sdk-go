@@ -187,6 +187,18 @@ func Example_subdocMutateinArrays() {
 	// #end::mutateInArrayInsert[]
 	fmt.Println(arrayInsertResult.Cas())
 
+	// Array Replace
+	// #tag::mutateInArrayReplace[]
+	mops = []gocb.MutateInSpec{
+		gocb.ReplaceSpec("public_likes[0]", "Mike Rutherford", nil),
+	}
+	arrayReplaceResult, err := collection.MutateIn("hotel_1368", mops, &gocb.MutateInOptions{})
+	if err != nil {
+		panic(err)
+	}
+	// #end::mutateInArrayReplace[]
+	fmt.Println(arrayReplaceResult.Cas())
+
 	if err := cluster.Close(nil); err != nil {
 		panic(err)
 	}
