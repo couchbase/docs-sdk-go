@@ -8,11 +8,15 @@ While tracing and metrics can also be consumed through external interfaces, gett
 
 The way it works is that every time a response is in the process of being completed, when the SDK detects that the original caller is not listening anymore (likely because of a timeout), it will send this "orphaned" response to a reporting utility which aggregates all responses and in regular intervals logs them in a specific format.
 
+A request is in the report once its response arrives.
+For a request that gets no response, use the details in the timeout error.
+
 When you spot an `ErrTimeout` in your log file, you can look for the output of the `OrphanReporter` and correlate the information.
 
 == Output Format
 
-The `OrphanReporter` detects orphaned requests and creates a log entry for each, which in turn are going to be logged alongside all other SDK logs.
+The `OrphanReporter` collects orphaned requests and logs them in a single report, alongside all other SDK logs.
+To see the report, set a logger with `gocb.SetLogger`: see xref:howtos:collecting-information-and-logging.adoc[].
 Since orphans usually indicate a state that is not desirable, the log level for those events is `WARN`.
 By default, they will be aggregated and logged every 10 seconds, but the event will be skipped if there are no orphans to report.
 This makes sure that the log line will appear close to the corresponding `ErrTimeout` in the logs, while not spamming the log file if there is nothing to report.
@@ -26,36 +30,35 @@ The following code snippet shows a prettified version of such a JSON blob:
 ----
 {
   "kv": {
-    "total_count": 3,
+    "total_count": 2,
     "top_requests": [
       {
-        "last_local_id": "6fc84f6b1e27f9ec/1264152ff6b5299a",
-        "operation_id": "0x7",
-        "last_remote_socket": "10.112.230.102:11210",
-        "last_local_socket": "10.112.230.1:63747",
-        "last_server_duration_us": 243,
-        "operation_name": "CMD_SET"
+        "last_local_id": "127395e5ede107ed/df028608bb705719",
+        "operation_id": "0xc",
+        "last_remote_socket": "localhost:11210",
+        "last_local_socket": "[::1]:40584",
+        "last_server_duration_us": 76,
+        "total_server_duration_us": 76,
+        "total_duration_us": 223170,
+        "operation_name": "CMD_GET"
       },
       {
-        "last_local_id": "6fc84f6b1e27f9ec/1264152ff6b5299a",
-        "operation_id": "0x8",
-        "last_remote_socket": "10.112.230.102:11210",
-        "last_local_socket": "10.112.230.1:63747",
-        "last_server_duration_us": 300,
-        "operation_name": "CMD_SET"
-      },
-      {
-        "last_local_id": "6fc84f6b1e27f9ec/1264152ff6b5299a",
-        "operation_id": "0x9",
-        "last_remote_socket": "10.112.230.102:11210",
-        "last_local_socket": "10.112.230.1:63747",
-        "last_server_duration_us": 210,
-        "operation_name": "CMD_SET"
+        "last_local_id": "127395e5ede107ed/df028608bb705719",
+        "operation_id": "0xd",
+        "last_remote_socket": "localhost:11210",
+        "last_local_socket": "[::1]:40584",
+        "last_server_duration_us": 84,
+        "total_server_duration_us": 84,
+        "total_duration_us": 210330,
+        "operation_name": "CMD_GET"
       }
     ]
   }
 }
 ----
+
+`top_requests` holds the orphaned requests with the longest duration, longest first, up to the sample size.
+`total_count` is the number of entries in it.
 
 Please note that we do not provide any stability guarantees on the logging output format and it might change between minor versions.
 
@@ -63,7 +66,9 @@ Please note that we do not provide any stability guarantees on the logging outpu
 [options="header"]
 |====
 | Property       | Description
-| `last_server_duration_us` | The server duration, if present.
+| `total_duration_us` | The total duration of the operation, in microseconds.
+| `last_server_duration_us` | The server duration of the last request, in microseconds, if present.
+| `total_server_duration_us` | The server duration of all requests, in microseconds, if present.
 | `operation_name` | The name of the operation.
 | `last_local_id` | The connection id.
 | `operation_id` | The operation id (this can be used to match up to logged requests using their `opaque` values).
@@ -72,6 +77,9 @@ Please note that we do not provide any stability guarantees on the logging outpu
 |====
 
 If a field is not available, it will not be included in the output.
+
+To investigate a timeout, compare the `last_remote_socket` values.
+If a single node is slow and the rest of the cluster is responsive, most of the orphaned requests have the address of that node.
 
 == Configuration
 
@@ -83,8 +91,8 @@ The following properties can be configured:
 [options="header"]
 |====
 | Property       | Default | Description
-| `EmitInterval` | 10 seconds | The interval where found orphans are emitted.
-| `SampleSize`   | 10 | The number of samples to store per service.
+| `ReportInterval` | 10 seconds | The interval where found orphans are emitted.
+| `SampleSize`   | 10 | The maximum number of operations to list in a report.
 | `Disabled`  | false | Whether to disable the `OrphanReporter`.
 |====
 
