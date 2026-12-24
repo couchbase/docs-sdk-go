@@ -178,4 +178,4 @@ why your operation failed through the various error types:
 include::devguide:example$go/migrating_test.go[tag=handleerrorext,indent=0]
 ----
 
-include::{version-common}@sdk:shared:partial$archive.adoc[tag=migration]
+include::{version-common}@sdk:shared:partial$compat.adoc[tag=migration]
