@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/couchbase/gocb/v2"
 )
@@ -32,7 +33,8 @@ func Example_changePassword() {
 		panic(err)
 	}
 
-	// Connect again with the new password
+	// Give the new password a moment to apply, then connect again
+	time.Sleep(time.Second)
 	opts = gocb.ClusterOptions{
 		Authenticator: gocb.PasswordAuthenticator{
 			Username: "Administrator",
