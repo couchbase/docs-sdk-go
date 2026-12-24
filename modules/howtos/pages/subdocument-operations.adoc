@@ -489,3 +489,20 @@ NOTE: Currently, paths cannot exceed 1024 characters, and cannot be more than 32
 
 
 include::{version-common}@sdk:shared:partial$sdk-xattr-overview.adoc[tag=extended_attributes]
+
+To work with an XATTR, set `IsXattr: true` on the operation.
+The following example stores the name of a reviewer in an XATTR named `audit`, and creates the XATTR if it does not exist:
+
+.Write an XATTR
+[source,go]
+----
+include::devguide:example$go/xattr_test.go[tag=xattr-write,indent=0]
+----
+
+To read the XATTR, set `IsXattr: true` on the lookup:
+
+.Read an XATTR
+[source,go]
+----
+include::devguide:example$go/xattr_test.go[tag=xattr-read,indent=0]
+----
