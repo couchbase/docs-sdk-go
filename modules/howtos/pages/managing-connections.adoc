@@ -206,6 +206,14 @@ The next step is to enable encryption and pass it the path to the certificate fi
 include::devguide:example$go/connecting_test.go[tag=tls,indent=0]
 ----
 
+If you have the CA certificate as a string, add it to a new certificate pool.
+In this sample, `caPEM` is a string that holds the certificate text, including the `BEGIN CERTIFICATE` and `END CERTIFICATE` lines.
+
+[source,golang]
+----
+include::devguide:example$go/connecting_test.go[tag=tls-string,indent=0]
+----
+
 Then use this custom `ClusterEnvironment` when opening the connection to the cluster.
 See <<cluster-environment>> for an example of creating a `Cluster` with a custom environment.
 
