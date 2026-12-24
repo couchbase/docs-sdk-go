@@ -235,8 +235,9 @@ This will do a check to determine if the given value exists or not before actual
 include::devguide:example$go/subdoc-mutatein-arrays_test.go[tag=mutateInArrayAddUnique, indent=0]
 ----
 
-Note that currently the _ArrayAddUnique_ will fail with a _Path Mismatch_ error if the array contains JSON _floats_, _objects_, or _arrays_.
-The _ArrayAddUnique_ operation will also fail with _Cannot Insert_ if the value to be added is one of those types as well.
+With _ArrayAddUnique_, `MutateIn` returns `ErrPathExists` if the value is already in the array.
+It returns `ErrPathMismatch` if the array contains JSON objects or arrays.
+It returns `ErrValueInvalid` if the value to add is an object or an array.
 
 Note that the actual position of the new element is undefined, and that the array is not ordered.
 
@@ -449,8 +450,11 @@ The path `tags.sierra` is a mismatch, since `tags` is actually an array, while t
 * *Invalid path*: This means the path is invalid for the command.
 Certain commands such as _ArrayInsert_ expect array elements as their final component, while others such as _Upsert_ and _Insert_ expect dictionary (object) keys.
 
-If a Sub-Document command fails a top-level error is reported (_Multi Command Failure_), rather than an individual error code (e.g. _Path Not Found_).
-When receiving a top-level error code, you should traverse the results of the command to see which individual code failed.
+If an operation in a _MutateIn_ command fails, the SDK returns the error for that path, such as `ErrPathExists`.
+The command then makes none of its changes.
+
+A _LookupIn_ command returns a result for each path.
+If a path fails, `ContentAt` returns the error for that path.
 
 == Path Syntax
 
