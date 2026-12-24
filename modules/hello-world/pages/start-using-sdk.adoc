@@ -95,6 +95,8 @@ Couchbase Capella::
 
 * You have created your own bucket, or loaded the Travel Sample dataset.
 Note, the Travel Sample dataset is installed automatically when deploying a Capella free tier cluster.
+To create your own, see xref:cloud:clusters:data-service/manage-buckets.adoc#add-bucket[Create a Bucket] and xref:cloud:clusters:data-service/scopes-collections.adoc#create-scope-collection[Create a Scope or Collection].
+If you use your own bucket, change the bucket, scope, and collection names in the code examples to match.
 
 * A user is created with permissions to access the cluster (at least Application Access permissions).
 See the xref:cloud:get-started:cluster-and-data.adoc#credentials[Capella connection page] for more details.
@@ -110,6 +112,8 @@ Self-Managed Couchbase Server::
 * xref:{version-server}@server:getting-started/do-a-quick-install.adoc[Couchbase Server] is installed and accessible locally.
 
 * You have created your own bucket, or loaded the Travel Sample dataset using the xref:{version-server}@server:manage:manage-settings/install-sample-buckets.adoc#install-sample-buckets-with-the-ui[Web interface].
+To create your own bucket, scopes, and collections with the {name-sdk}, see xref:howtos:provisioning-cluster-resources.adoc[Provisioning Cluster Resources].
+If you use your own bucket, change the bucket, scope, and collection names in the code examples to match.
 
 * A user is created with permissions to access your cluster (at least Application Access permissions).
 See xref:{version-server}@server:manage:manage-security/manage-users-and-roles.adoc[Manage Users, Groups and Roles] for more details.
@@ -144,7 +148,7 @@ check out the xref:project-docs:third-party-integrations.adoc[] page.
 
 === Grab the Code
 
-If you're all set up and in a real hurry, just grab this code sample and add in your Capella details.
+If you're all set up, copy this code sample and add your Capella details.
 
 .Complete Hello World code sample [*Click to open or collapse the listing*]
 [%collapsible]

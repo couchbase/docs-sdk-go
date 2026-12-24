@@ -2,6 +2,7 @@ package main
 
 import (
 	"crypto/x509"
+	"os"
 	"time"
 
 	gocb "github.com/couchbase/gocb/v2"
@@ -54,11 +55,14 @@ func customports() {
 
 func tlsconnect() {
 	// #tag::tls[]
-	// We use the system certificate pool here and assume the Couchbase root certificate(s) have
-	// been installed there, but it is also possible to load these from a file.
-	rootCAs, err := x509.SystemCertPool()
+	caPEM, err := os.ReadFile("/path/to/cluster.cert")
 	if err != nil {
 		panic(err)
+	}
+
+	rootCAs := x509.NewCertPool()
+	if !rootCAs.AppendCertsFromPEM(caPEM) {
+		panic("no certificate found in the file")
 	}
 
 	opts := gocb.ClusterOptions{

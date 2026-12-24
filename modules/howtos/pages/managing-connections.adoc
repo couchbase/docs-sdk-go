@@ -120,10 +120,12 @@ nodeA.example.com,nodeB.example.com
 
 .Connection string with two parameters
 ----
-127.0.0.1?io.networkResolution=external&timeout.kvTimeout=10s
+127.0.0.1?network=external&kv_timeout=10000
 ----
 
-The full list of recognized parameters is documented in the client settings reference.
+The xref:ref:client-settings.adoc[client settings reference] describes the settings.
+In the connection string, timeouts are in milliseconds, and their names are in lowercase with underscores.
+For example, `query_timeout=10000` sets `QueryTimeout` to 10 seconds.
 
 
 == Connection Lifecycle
@@ -163,10 +165,9 @@ However, as the certificate is bundled with the SDK, it is trusted by default.
 Self-Managed Couchbase Server::
 +
 --
-You connect to a Couchbase Server cluster with a root certificate issued by a trusted CA (Certificate Authority), you no longer need to configure this in the `securityConfig` settings.
-
-The cluster's root certificate just needs to be issued by a CA whose certificate is in the JVM's trust store.
-This includes well known CAs (e.g., GoDaddy, Verisign, etc...), plus any other CA certificates that you wish to add.
+If a CA (Certificate Authority) that your system trusts issued the cluster's certificate, use `couchbases://` in your connection string.
+You do not need to set anything in `SecurityConfig`.
+Trusted CAs include well-known CAs (such as GoDaddy or Verisign), and any CA certificates that you add to the system's certificate store.
 
 You can still provide a certificate explicitly if necessary:
 
@@ -199,23 +200,22 @@ F4+FjEqAEIr1mQepDaNM0gEfVcgd2SzGhC3yhYFBAH//8W4DUot5ciEhoBs=
 -----END CERTIFICATE-----
 ----
 
-The next step is to enable encryption and pass it the path to the certificate file.
+The next step is to load the certificate file into a new certificate pool, and set the pool as `TLSRootCAs`.
+The SDK then trusts the certificates in this pool, in place of the system's certificates and the Capella certificate.
+The `couchbases://` connection string enables encryption.
 
 [source,golang]
 ----
 include::devguide:example$go/connecting_test.go[tag=tls,indent=0]
 ----
 
-If you have the CA certificate as a string, add it to a new certificate pool.
+If you have the CA certificate as a string instead of a file, add the string to the pool.
 In this sample, `caPEM` is a string that holds the certificate text, including the `BEGIN CERTIFICATE` and `END CERTIFICATE` lines.
 
 [source,golang]
 ----
 include::devguide:example$go/connecting_test.go[tag=tls-string,indent=0]
 ----
-
-Then use this custom `ClusterEnvironment` when opening the connection to the cluster.
-See <<cluster-environment>> for an example of creating a `Cluster` with a custom environment.
 
 If you want to verify it's actually working, you can use a tool like [.cmd]`tcpdump`.
 For example, an unencrypted upsert request looks like this (using `sudo tcpdump -i lo0 -A -s 0 port 11210`):
