@@ -11,6 +11,7 @@
 :analytics-api-reference: pass:q[AnalyticsIndexManager -- https://pkg.go.dev/github.com/couchbase/gocb/v2?tab=doc#Cluster.AnalyticsIndexes[`Cluster.AnalyticsIndexes()`]]
 :search-api-reference: pass:q[SearchIndexManager -- https://pkg.go.dev/github.com/couchbase/gocb/v2?tab=doc#Cluster.SearchIndexes[`Cluster.SearchIndexes()`]]
 :collection-api-reference: pass:q[CollectionManager -- https://pkg.go.dev/github.com/couchbase/gocb/v2?tab=doc#Bucket.Collections[`Bucket.Collections()`]]
+:eventing-api-reference: pass:q[EventingFunctionManager -- https://pkg.go.dev/github.com/couchbase/gocb/v2?tab=doc#Cluster.EventingFunctions[`Cluster.EventingFunctions()`]]
 :view-api-reference: pass:q[ ViewIndexManager -- https://pkg.go.dev/github.com/couchbase/gocb/v2?tab=doc#Bucket.ViewIndexes[`Bucket.ViewIndexes()`]]
 
 // one-view-update-warning common partial
@@ -37,6 +38,7 @@ Management operations in the SDK may be performed through several interfaces dep
 * {analytics-api-reference}
 * {search-api-reference}
 * {collection-api-reference}
+* {eventing-api-reference}
 * {view-api-reference}
 
 NOTE: When using a Couchbase version earlier than 6.5, you must create a valid Bucket connection using `cluster.Bucket(name)` before you can use cluster level managers.
@@ -229,6 +231,16 @@ include::devguide:example$go/query-index-manager_test.go[tag=drop-primary-or-sec
 ----
 
 // * Search - note & link to FTS page & API?
+
+== Eventing Management
+
+You can use the SDK to create, deploy, pause, resume, undeploy, and drop xref:server:eventing:eventing-overview.adoc[Eventing Functions], and to check their status.
+The manager to use depends on the xref:server:eventing:eventing-Terminologies.adoc#function-scope[Function Scope]:
+
+* https://pkg.go.dev/github.com/couchbase/gocb/v2?tab=doc#Cluster.EventingFunctions[`Cluster.EventingFunctions()`] manages functions with the Function Scope `+*.*+`.
+* https://pkg.go.dev/github.com/couchbase/gocb/v2?tab=doc#Scope.EventingFunctions[`Scope.EventingFunctions()`] manages functions that belong to that scope.
+
+The xref:project-docs:compatibility.adoc#interface-stability[stability level] is Uncommitted for both APIs.
 
 == Views Management
 
