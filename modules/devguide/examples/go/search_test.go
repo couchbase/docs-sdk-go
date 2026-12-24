@@ -139,6 +139,60 @@ func Example_search() {
 		panic(err)
 	}
 
+	// #tag::matchoperator[]
+	operatorResult, err := cluster.SearchQuery(
+		"travel-sample-index",
+		search.NewMatchQuery("swanky hotel").Operator(search.MatchOperatorAnd),
+		&gocb.SearchOptions{
+			Limit: 10,
+		},
+	)
+	if err != nil {
+		panic(err)
+	}
+	// #end::matchoperator[]
+
+	for operatorResult.Next() {
+		fmt.Printf("Document ID: %s\n", operatorResult.Row().ID)
+	}
+
+	// always check for errors after iterating
+	err = operatorResult.Err()
+	if err != nil {
+		panic(err)
+	}
+
+	// #tag::locations[]
+	locationsResult, err := cluster.SearchQuery(
+		"travel-sample-index",
+		search.NewMatchQuery("swanky"),
+		&gocb.SearchOptions{
+			Limit:            10,
+			IncludeLocations: true,
+		},
+	)
+	if err != nil {
+		panic(err)
+	}
+
+	for locationsResult.Next() {
+		row := locationsResult.Row()
+		for field, terms := range row.Locations {
+			for term, locations := range terms {
+				for _, location := range locations {
+					fmt.Printf("%s: %s in %s, start %d, end %d\n", row.ID, term, field, location.Start, location.End)
+				}
+			}
+		}
+	}
+
+	// always check for errors after iterating
+	err = locationsResult.Err()
+	if err != nil {
+		panic(err)
+	}
+	// #end::locations[]
+
 	// #tag::iteratingfacets[]
 	facetsResult, err := cluster.SearchQuery(
 		"travel-sample-index",
