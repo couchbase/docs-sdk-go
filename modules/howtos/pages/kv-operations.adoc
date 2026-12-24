@@ -194,17 +194,19 @@ include::devguide:example$go/kv-crud_test.go[tag=remove]
 
 == Expiration / TTL
 
-We already touched on how to set `Expiry` on an operation but we didn't discuss how to handle extending that expiry time.
+We already touched on how to set `Expiry` on an operation but we didn't discuss how to change the expiry of an existing document.
 By default, Couchbase documents do not expire, but transient or temporary data may be needed for user sessions, caches, or other temporary documents. 
 You can use expiration values on documents to handle transient data.
-To prevent a document that already has expiry from expiring you can use `Touch` operations which will extend the expiry by the time specified.
+To give an existing document a new expiry without changing its content, use `Touch`.
+The new expiry replaces any existing one, and is counted from the time of the operation.
+For example, `60*time.Second` sets the document to expire 60 seconds after the operation, however much time it had left.
 
 [source,go,indent=0]
 ----
 include::devguide:example$go/kv-expiry_test.go[tag=touch]
 ----
 
-If you want to get the document at the same time as extending expiry then you can use `GetAndTouch`.
+If you want to get the document at the same time as setting a new expiry then you can use `GetAndTouch`.
 
 [source,go,indent=0]
 ----
