@@ -74,15 +74,7 @@ Searches use indexes created against data at the Scope or the bucket level.
 
 === Vector Search
 
-Couchbase Server 7.6 introduces Vector Search to enable AI integration, semantic search, and the RAG framework.
-A developer-friendly vector indexing engine exposes a vector database and search functionality.
-With Couchbase Vector Search, you can enable fast and highly accurate semantic search, ground LLM responses in relevant data to reduce hallucinations, and enhance or enable use cases like personalized searches in e-commerce and media & entertainment, product recommendations, fraud detection, and reverse image search.
-You can also enable full access to an AI ecosystem with a Langchain integration, the most popular open-source framework for LLM-driven applications.
-
-// From 7.6.2, you can 
-
-Read more in our xref:{version-server}@server:vector-search:vector-search.adoc[Vector Search documentation],
-or dive in and try xref:howtos:vector-searching-with-sdk.adoc[Vector Search with the {name-sdk}].
+include::{version-common}@sdk:shared:partial$vector-search.adoc[]
 
 
 

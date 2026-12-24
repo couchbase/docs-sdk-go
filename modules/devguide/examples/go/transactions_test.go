@@ -56,6 +56,21 @@ func ExampleTransactionsConfig() {
 	throwaway(opts)
 }
 
+func ExampleTransactions_configPerTransaction() {
+	initTransactions(func(cluster *gocb.Cluster, collection *gocb.Collection) {
+		// tag::config-per-transaction[]
+		result, err := cluster.Transactions().Run(func(ctx *gocb.TransactionAttemptContext) error {
+			// Your transaction logic
+			return nil
+		}, &gocb.TransactionOptions{
+			DurabilityLevel: gocb.DurabilityLevelPersistToMajority,
+		})
+		// end::config-per-transaction[]
+		throwaway(err)
+		throwaway(result)
+	})
+}
+
 func ExampleTransactions_create() {
 	initTransactions(func(cluster *gocb.Cluster, collection *gocb.Collection) {
 		// tag::create[]
@@ -527,12 +542,12 @@ func ExampleTransactions_queryInsert() {
 	initTransactions(func(cluster *gocb.Cluster, collection *gocb.Collection) {
 		// tag::queryInsert[]
 		_, err := cluster.Transactions().Run(func(ctx *gocb.TransactionAttemptContext) error {
-			_, err := ctx.Query("INSERT INTO `default` VALUES ('doc', {'hello':'world'})", nil) // <1>
+			_, err := ctx.Query("INSERT INTO `travel-sample`.inventory.airport VALUES ('doc', {'hello':'world'})", nil) // <1>
 			if err != nil {
 				return err
 			}
 
-			st := "SELECT `default`.* FROM `default` WHERE META().id = 'doc'" // <2>
+			st := "SELECT airport.* FROM `travel-sample`.inventory.airport WHERE META().id = 'doc'" // <2>
 			qr, err := ctx.Query(st, nil)
 			if err != nil {
 				return err
@@ -566,7 +581,7 @@ func ExampleTransactions_queryRyow() {
 				return err
 			}
 
-			st := "SELECT `default`.* FROM `default` WHERE META().id = 'queryRyow'" // <2>
+			st := "SELECT airport.* FROM `travel-sample`.inventory.airport WHERE META().id = 'queryRyow'" // <2>
 			qr, err := ctx.Query(st, nil)
 			if err != nil {
 				return err
@@ -595,7 +610,7 @@ func ExampleTransactions_queryOptions() {
 	initTransactions(func(cluster *gocb.Cluster, collection *gocb.Collection) {
 		// tag::queryOptions[]
 		_, err := cluster.Transactions().Run(func(ctx *gocb.TransactionAttemptContext) error {
-			_, err := ctx.Query("INSERT INTO `default` VALUES ('queryOpts', {'hello':'world'})",
+			_, err := ctx.Query("INSERT INTO `travel-sample`.inventory.airport VALUES ('queryOpts', {'hello':'world'})",
 				&gocb.TransactionQueryOptions{Profile: gocb.QueryProfileModeTimings},
 			)
 			if err != nil {

@@ -16,12 +16,20 @@
 
 
 
-Vector Search has been available in Couchbase Capella Operational and self-managed Server since version 7.6, using the Couchbase Search Service.
-Version 8.0 introduces vector query using Global Secondary Indexes (GSI), the Query Service index --
-using either a fast Hyperscale index, or a composite index to combine scalar queries with semantic search.
+You can search vectors from the SDK in two ways.
+Each uses a different service and index type, and has its own minimum version of Couchbase Server:
 
-For fast and scalable vector queries, use one of the above two GSI choices -- detailed in the next section.
-If you don't require the speed and scale of vector query with GSI, or need to combine vector, geo-spatial search, range search, and traditional fuzzy text searches, then consider <<#vector-search-with-the-search-service>>.
+* *Vector queries with the Query Service and Global Secondary Indexes (GSI)* need Couchbase Server 8.0 or later.
+They use a Hyperscale Vector index, created with `CREATE VECTOR INDEX`, or a Composite Vector index, created with `CREATE INDEX`.
+Choose this for fast and scalable vector queries.
+See <<#vector-search-with-the-query-service-and-gsi>>.
+
+* *Vector search with the Search Service* needs Couchbase Server 7.6 or later.
+It uses a Search Vector index.
+Choose this to combine vectors with full-text, geospatial, and range searches.
+See <<#vector-search-with-the-search-service>>.
+
+In Capella, the same minimum versions apply to the Server version your cluster runs.
 
 
 == Vector Search With the Query Service and GSI

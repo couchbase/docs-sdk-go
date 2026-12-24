@@ -112,6 +112,20 @@ Specifies the number of samples of orphan responses that should be stored betwee
 The Go SDK provides a built in circuit breaker system to enable the SDK to more quickly
 reject requests which are unlikely to succeed.
 
+Circuit breakers apply to Key/Value operations and are enabled by default.
+With the default settings, they work as follows:
+
+* Each connection to a node has its own circuit breaker, which counts the operations that complete in a 1-minute window (`RollingWindow`).
+The first operation to complete after a window ends starts a new window, with the counts back at zero.
+* Each time an operation times out, the SDK checks the counts.
+If at least 20 operations (`VolumeThreshold`) have completed in the window, and at least 50% of them (`ErrorThresholdPercentage`) timed out, the circuit opens.
+Other errors, such as a missing document, do not count as failures.
+* While the circuit is open, operations on that connection fail immediately with `ErrCircuitBreakerOpen`.
+Connections to other nodes are not affected.
+* After 5 seconds (`SleepWindow`), the next operation makes the SDK send a small test request, called a canary.
+That operation still fails.
+If the canary succeeds, the circuit closes and the counts go back to zero.
+
 Name: *Disabled*::
 +
 Default:  `false`

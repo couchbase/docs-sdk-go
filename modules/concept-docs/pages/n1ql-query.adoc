@@ -116,6 +116,10 @@ If index-maintenance is running behind, the query waits for it to catch up.
 For {sqlpp}, the default consistency is `not_bounded`.
 ////
 
+In the Go SDK, set `not_bounded` or `request_plus` with the `ScanConsistency` query option, which takes `gocb.QueryScanConsistencyNotBounded` or `gocb.QueryScanConsistencyRequestPlus`.
+For `at_plus`, use the `ConsistentWith` query option instead, and pass it a `MutationState` made from the results of your writes: `gocb.NewMutationState(*result.MutationToken())`.
+Set either option, not both.
+
 Consider the following snippet:
 
 [source,golang,indent=0]

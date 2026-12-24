@@ -31,18 +31,18 @@ func Example_subdocMutateinArrays() {
 		panic(err)
 	}
 
-	var customer123 interface{}
-	b, err := os.ReadFile("customer123.json")
+	var hotel1368 interface{}
+	b, err := os.ReadFile("hotel_1368.json")
 	if err != nil {
 		panic(err)
 	}
 
-	err = json.Unmarshal(b, &customer123)
+	err = json.Unmarshal(b, &hotel1368)
 	if err != nil {
 		panic(err)
 	}
 
-	_, err = collection.Upsert("customer123", customer123, nil)
+	_, err = collection.Upsert("hotel_1368", hotel1368, nil)
 	if err != nil {
 		panic(err)
 	}
@@ -50,26 +50,26 @@ func Example_subdocMutateinArrays() {
 	// Array Append
 	// #tag::mutateInArrayAppend[]
 	mops := []gocb.MutateInSpec{
-		gocb.ArrayAppendSpec("purchases.complete", 777, nil),
+		gocb.ArrayAppendSpec("public_likes", "Mike Rutherford", nil),
 	}
-	arrayAppendResult, err := collection.MutateIn("customer123", mops, &gocb.MutateInOptions{})
+	arrayAppendResult, err := collection.MutateIn("hotel_1368", mops, &gocb.MutateInOptions{})
 	if err != nil {
 		panic(err)
 	}
-	// purchases.complete is now [339, 976, 442, 666, 777]
+	// public_likes is now ["Georgette Rutherford V", ..., "Laila Ernser", "Mike Rutherford"]
 	// #end::mutateInArrayAppend[]
 	fmt.Println(arrayAppendResult.Cas())
 
 	// Array Prepend
 	// #tag::mutateInArrayPrepend[]
 	mops = []gocb.MutateInSpec{
-		gocb.ArrayPrependSpec("purchases.abandoned", 17, nil),
+		gocb.ArrayPrependSpec("public_likes", "John Smith", nil),
 	}
-	arrayPrependResult, err := collection.MutateIn("customer123", mops, &gocb.MutateInOptions{})
+	arrayPrependResult, err := collection.MutateIn("hotel_1368", mops, &gocb.MutateInOptions{})
 	if err != nil {
 		panic(err)
 	}
-	// purchases.abandoned is now [18, 157, 49, 999]
+	// public_likes is now ["John Smith", "Georgette Rutherford V", ...]
 	// #end::mutateInArrayPrepend[]
 	fmt.Println(arrayPrependResult.Cas())
 
@@ -159,17 +159,17 @@ func Example_subdocMutateinArrays() {
 	// Array Add Unique
 	// #tag::mutateInArrayAddUnique[]
 	mops = []gocb.MutateInSpec{
-		gocb.ArrayAddUniqueSpec("purchases.complete", 95, &gocb.ArrayAddUniqueSpecOptions{}),
+		gocb.ArrayAddUniqueSpec("public_likes", "Terry Smith", &gocb.ArrayAddUniqueSpecOptions{}),
 	}
-	arrayAddUniqueResult, err := collection.MutateIn("customer123", mops, &gocb.MutateInOptions{})
+	arrayAddUniqueResult, err := collection.MutateIn("hotel_1368", mops, &gocb.MutateInOptions{})
 	if err != nil {
 		panic(err)
 	}
 
 	mops = []gocb.MutateInSpec{
-		gocb.ArrayAddUniqueSpec("purchases.complete", 95, &gocb.ArrayAddUniqueSpecOptions{}),
+		gocb.ArrayAddUniqueSpec("public_likes", "Terry Smith", &gocb.ArrayAddUniqueSpecOptions{}),
 	}
-	_, err = collection.MutateIn("customer123", mops, &gocb.MutateInOptions{})
+	_, err = collection.MutateIn("hotel_1368", mops, &gocb.MutateInOptions{})
 	fmt.Println(errors.Is(err, gocb.ErrPathExists)) // true
 	// #end::mutateInArrayAddUnique[]
 	fmt.Println(arrayAddUniqueResult.Cas())
@@ -186,6 +186,18 @@ func Example_subdocMutateinArrays() {
 	// The value at some.array is now [Hello, Cruel, World]
 	// #end::mutateInArrayInsert[]
 	fmt.Println(arrayInsertResult.Cas())
+
+	// Array Replace
+	// #tag::mutateInArrayReplace[]
+	mops = []gocb.MutateInSpec{
+		gocb.ReplaceSpec("public_likes[0]", "Mike Rutherford", nil),
+	}
+	arrayReplaceResult, err := collection.MutateIn("hotel_1368", mops, &gocb.MutateInOptions{})
+	if err != nil {
+		panic(err)
+	}
+	// #end::mutateInArrayReplace[]
+	fmt.Println(arrayReplaceResult.Cas())
 
 	if err := cluster.Close(nil); err != nil {
 		panic(err)

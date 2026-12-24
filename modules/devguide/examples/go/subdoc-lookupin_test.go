@@ -30,18 +30,18 @@ func Example_subdocLookupin() {
 		panic(err)
 	}
 
-	var customer123 interface{}
-	b, err := os.ReadFile("customer123.json")
+	var hotel1368 interface{}
+	b, err := os.ReadFile("hotel_1368.json")
 	if err != nil {
 		panic(err)
 	}
 
-	err = json.Unmarshal(b, &customer123)
+	err = json.Unmarshal(b, &hotel1368)
 	if err != nil {
 		panic(err)
 	}
 
-	_, err = collection.Upsert("customer123", customer123, nil)
+	_, err = collection.Upsert("hotel_1368", hotel1368, nil)
 	if err != nil {
 		panic(err)
 	}
@@ -50,9 +50,9 @@ func Example_subdocLookupin() {
 	{
 		// #tag::lookupInGet[]
 		ops := []gocb.LookupInSpec{
-			gocb.GetSpec("addresses.delivery.country", &gocb.GetSpecOptions{}),
+			gocb.GetSpec("country", &gocb.GetSpecOptions{}),
 		}
-		res, err := collection.LookupIn("customer123", ops, &gocb.LookupInOptions{})
+		res, err := collection.LookupIn("hotel_1368", ops, &gocb.LookupInOptions{})
 		if err != nil {
 			panic(err)
 		}
@@ -70,9 +70,9 @@ func Example_subdocLookupin() {
 	{
 		// #tag::lookupInExists[]
 		ops := []gocb.LookupInSpec{
-			gocb.ExistsSpec("purchases.pending[-1]", &gocb.ExistsSpecOptions{}),
+			gocb.ExistsSpec("geo.does_not_exist", &gocb.ExistsSpecOptions{}),
 		}
-		res, err := collection.LookupIn("customer123", ops, &gocb.LookupInOptions{})
+		res, err := collection.LookupIn("hotel_1368", ops, &gocb.LookupInOptions{})
 		if err != nil {
 			panic(err)
 		}
@@ -87,10 +87,10 @@ func Example_subdocLookupin() {
 	{
 		// #tag::lookupInMulti[]
 		ops := []gocb.LookupInSpec{
-			gocb.GetSpec("addresses.delivery.country", nil),
-			gocb.ExistsSpec("purchases.pending[-1]", nil),
+			gocb.GetSpec("country", nil),
+			gocb.ExistsSpec("geo.does_not_exist", nil),
 		}
-		res, err := collection.LookupIn("customer123", ops, &gocb.LookupInOptions{
+		res, err := collection.LookupIn("hotel_1368", ops, &gocb.LookupInOptions{
 			Timeout: 50 * time.Millisecond,
 		})
 		if err != nil {
@@ -113,9 +113,9 @@ func Example_subdocLookupin() {
 	{
 		// #tag::lookupInAnyReplica[]
 		ops := []gocb.LookupInSpec{
-			gocb.GetSpec("addresses.delivery.country", &gocb.GetSpecOptions{}),
+			gocb.GetSpec("country", &gocb.GetSpecOptions{}),
 		}
-		res, err := collection.LookupInAnyReplica("customer123", ops, nil)
+		res, err := collection.LookupInAnyReplica("hotel_1368", ops, nil)
 		if err != nil {
 			panic(err)
 		}
@@ -135,9 +135,9 @@ func Example_subdocLookupin() {
 	{
 		// #tag::lookupInAllReplicas[]
 		ops := []gocb.LookupInSpec{
-			gocb.GetSpec("addresses.delivery.country", &gocb.GetSpecOptions{}),
+			gocb.GetSpec("country", &gocb.GetSpecOptions{}),
 		}
-		stream, err := collection.LookupInAllReplicas("customer123", ops, nil)
+		stream, err := collection.LookupInAllReplicas("hotel_1368", ops, nil)
 		if err != nil {
 			panic(err)
 		}

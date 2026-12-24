@@ -77,6 +77,31 @@ func tlsconnect() {
 	cluster.Close(nil)
 }
 
+func tlsconnectFromString() {
+	caPEM := "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----"
+
+	// #tag::tls-string[]
+	rootCAs := x509.NewCertPool()
+	if !rootCAs.AppendCertsFromPEM([]byte(caPEM)) {
+		panic("no certificate found in the PEM text")
+	}
+
+	opts := gocb.ClusterOptions{
+		Username: "Administrator",
+		Password: "password",
+		SecurityConfig: gocb.SecurityConfig{
+			TLSRootCAs: rootCAs,
+		},
+	}
+	cluster, err := gocb.Connect("couchbases://10.112.193.101", opts)
+	if err != nil {
+		panic(err)
+	}
+	// #end::tls-string[]
+
+	cluster.Close(nil)
+}
+
 func dnssrv() {
 	// #tag::dnssrv[]
 	opts := gocb.ClusterOptions{
@@ -157,6 +182,7 @@ func Example_connecting() {
 	multinodeconnect()
 	customports()
 	tlsconnect()
+	tlsconnectFromString()
 	dnssrv()
 	waitUntilReady()
 	waitUntilReadyBucket()

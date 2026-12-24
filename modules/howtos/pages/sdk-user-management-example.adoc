@@ -36,9 +36,12 @@ include::devguide:example$go/user-management_test.go[tag=operations]
 ----
 
 From SDK 2.6, you can also perform password rotation on the currently authenticated user without the need for elevated permissions.
+The user must be a local user or the built-in administrator, and the cluster must run Couchbase Server Enterprise Edition.
+The new password must meet the cluster's xref:{version-server}@server:learn:security/usernames-and-passwords.adoc#password-strengthd[password policy].
 
 CAUTION: The SDK instance becomes invalidated after changing the user's password, so you need to re-authenticate your SDK client with the new password.
 If you don't, you will start to see authentication errors.
+The new password can take a moment to apply to the whole cluster, so retry if the first connection fails to authenticate.
 
 [source,golang]
 ----

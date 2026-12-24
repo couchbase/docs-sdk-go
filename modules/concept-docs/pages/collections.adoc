@@ -8,7 +8,7 @@
 
 The Collections feature in Couchbase Server is fully implemented in all current supported versions of the Go SDK.
 
-Information on _Collections_ can be found in the xref:7.6@server:learn:data:scopes-and-collections.adoc[server docs].
+Information on _Collections_ can be found in the xref:{version-server}@server:learn:data/scopes-and-collections.adoc[server docs].
 
 == Using Collections and Scopes
 
@@ -25,6 +25,14 @@ And for a non-default scope:
 include::devguide:example$go/collections_test.go[tag=collections_2,indent=0]
 ----
 
+== API Reference
+
+* To open a collection, use {sdk-api-link}#Bucket.Collection[`Bucket.Collection()`] or {sdk-api-link}#Scope.Collection[`Scope.Collection()`].
+Both return a {sdk-api-link}#Collection[`Collection`], which has the key-value operations.
+* To create, list, and drop scopes and collections, use the {sdk-api-link}#CollectionManagerV2[`CollectionManagerV2`] that {sdk-api-link}#Bucket.CollectionsV2[`Bucket.CollectionsV2()`] returns.
+For example, {sdk-api-link}#CollectionManagerV2.GetAllScopes[`GetAllScopes()`] returns every scope in the bucket, with its collections.
+
+For sample code, see xref:howtos:provisioning-cluster-resources.adoc#collection-management[Collection Management].
 
 == Further Reading  
 

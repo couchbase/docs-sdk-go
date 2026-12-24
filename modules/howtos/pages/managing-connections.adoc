@@ -91,6 +91,11 @@ include::devguide:example$go/connecting_test.go[tag=waituntilreadybucket,indent=
 If not present, then the first Key Value (KV) operation on the bucket will wait for it to be ready.
 Any issues opening that bucket (for instance, if it does not exist), will result in an error being raised from that data operation.
 
+By default, `Bucket.WaitUntilReady` waits for the Data Service, and `Cluster.WaitUntilReady` waits for whichever of the Management, Query, Search, and Analytics services your cluster runs.
+To choose the services, set `ServiceTypes` in https://pkg.go.dev/github.com/couchbase/gocb/v2#WaitUntilReadyOptions[`WaitUntilReadyOptions`].
+Your list replaces the default, so at the Bucket level include `ServiceTypeKeyValue` with any others you need.
+List services that your cluster runs: the call waits for each one until the timeout.
+
 Other timeout issues may occur when using the SDK located geographically separately from the Couchbase Server cluster -- 
 this is xref:project-docs:compatibility.adoc#network-requirements[not recommended in production deployments], but often occurs during development.
 See the <<working-in-the-cloud,Cloud section>> below for some suggestions of settings adjustments.
@@ -199,6 +204,14 @@ The next step is to enable encryption and pass it the path to the certificate fi
 [source,golang]
 ----
 include::devguide:example$go/connecting_test.go[tag=tls,indent=0]
+----
+
+If you have the CA certificate as a string, add it to a new certificate pool.
+In this sample, `caPEM` is a string that holds the certificate text, including the `BEGIN CERTIFICATE` and `END CERTIFICATE` lines.
+
+[source,golang]
+----
+include::devguide:example$go/connecting_test.go[tag=tls-string,indent=0]
 ----
 
 Then use this custom `ClusterEnvironment` when opening the connection to the cluster.

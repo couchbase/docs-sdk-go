@@ -144,6 +144,7 @@ The query service provides an array of options to customize your query. The foll
 | `ScanWait time.Duration` | Allows to specify a maximum scan wait time.
 | `ScanCap uint32` | Specifies a maximum cap on the query scan size.
 | `ScanConsistency QueryScanConsistency` | Sets a different scan consistency for this query.
+| `Timeout time.Duration` | Sets how long the SDK waits for this query. The default is the `QueryTimeout` client setting.
 |====
 
 NOTE: Unlike other SDKs the Go SDK defaults to sending queries as https://docs.couchbase.com/server/current/guides/prep-statements.html[prepared statements].
@@ -186,6 +187,21 @@ Whatever is chosen, we recommend making sure it is unique so different queries c
 If the query is marked as readonly, both the server and the SDK can improve processing of the operation.
 On the client side, the SDK can be more liberal with retries because it can be sure that there are no state-mutating side-effects happening.
 The query engine will ensure that actually no data is mutated when parsing and planning the query.
+
+=== Timeout
+
+Use the `Timeout` option to set how long the SDK waits for a query.
+If you don't set it, the SDK uses the xref:ref:client-settings.adoc#timeout-options[Query Timeout] client setting, which is 75 seconds by default.
+
+[source,golang,indent=0]
+----
+include::devguide:example$go/n1ql-query-timeout_test.go[tag=timeout]
+----
+
+When the time runs out, the SDK returns a timeout error.
+If the query is marked as readonly, this is an `ErrUnambiguousTimeout`, and no data was changed.
+For any other query it can be an `ErrAmbiguousTimeout`, which means the statement might have changed data.
+Check the data before you run the statement again.
 
 
 == Querying at Scope Level

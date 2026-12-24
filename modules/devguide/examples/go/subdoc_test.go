@@ -30,17 +30,20 @@ func Example_subdoc() {
 
 	// #tag::concurrent[]
 	mops := []gocb.MutateInSpec{
-		gocb.ArrayAppendSpec("purchases.complete", 99, &gocb.ArrayAppendSpecOptions{}),
+		gocb.ArrayAppendSpec("public_likes", "Ann Smith", &gocb.ArrayAppendSpecOptions{}),
 	}
-	firstConcurrentResult, err := collection.MutateIn("customer123", mops, &gocb.MutateInOptions{})
+	firstConcurrentResult, err := collection.MutateIn("hotel_1368", mops, &gocb.MutateInOptions{})
 	if err != nil {
 		panic(err)
 	}
 
 	mops = []gocb.MutateInSpec{
-		gocb.ArrayAppendSpec("purchases.abandoned", 101, &gocb.ArrayAppendSpecOptions{}),
+		gocb.ArrayAppendSpec("reviews", map[string]string{
+			"author":  "Nedra Cronin",
+			"content": "Very nice hotel",
+		}, &gocb.ArrayAppendSpecOptions{}),
 	}
-	secondConcurrentResult, err := collection.MutateIn("customer123", mops, &gocb.MutateInOptions{})
+	secondConcurrentResult, err := collection.MutateIn("hotel_1368", mops, &gocb.MutateInOptions{})
 	if err != nil {
 		panic(err)
 	}

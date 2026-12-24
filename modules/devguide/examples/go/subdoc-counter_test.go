@@ -30,18 +30,18 @@ func Example_subdocCounter() {
 		panic(err)
 	}
 
-	var customer123 interface{}
-	b, err := os.ReadFile("customer123.json")
+	var hotel1368 interface{}
+	b, err := os.ReadFile("hotel_1368.json")
 	if err != nil {
 		panic(err)
 	}
 
-	err = json.Unmarshal(b, &customer123)
+	err = json.Unmarshal(b, &hotel1368)
 	if err != nil {
 		panic(err)
 	}
 
-	_, err = collection.Upsert("customer123", customer123, nil)
+	_, err = collection.Upsert("hotel_1368", hotel1368, nil)
 	if err != nil {
 		panic(err)
 	}
@@ -51,7 +51,7 @@ func Example_subdocCounter() {
 	mops := []gocb.MutateInSpec{
 		gocb.IncrementSpec("logins", 1, &gocb.CounterSpecOptions{}),
 	}
-	incrementResult, err := collection.MutateIn("customer123", mops, &gocb.MutateInOptions{})
+	incrementResult, err := collection.MutateIn("hotel_1368", mops, &gocb.MutateInOptions{})
 	if err != nil {
 		panic(err)
 	}

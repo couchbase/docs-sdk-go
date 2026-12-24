@@ -1,41 +1,48 @@
 package main
 
 import (
+	"context"
+	"fmt"
+	"log/slog"
 	"os"
 	"time"
 
 	"github.com/couchbase/gocb/v2"
-	"github.com/sirupsen/logrus"
 )
 
 // #tag::loggerwrapper[]
-type MyLogrusLogger struct {
-	logger *logrus.Logger
+// The slog package has no level below Debug, so define one for the more detailed gocb levels.
+const levelTrace = slog.LevelDebug - 4
+
+type MySlogLogger struct {
+	logger *slog.Logger
 }
 
-// The logrus Log function doesn't match the gocb Log function so we need to do a bit of marshalling.
-func (logger *MyLogrusLogger) Log(level gocb.LogLevel, offset int, format string, v ...interface{}) error {
-	// We need to do some conversion between gocb and logrus levels as they don't match up.
-	var logrusLevel logrus.Level
+// Log implements the gocb.Logger interface.
+func (l *MySlogLogger) Log(level gocb.LogLevel, offset int, format string, v ...interface{}) error {
+	// Convert the gocb level to a slog level.
+	var slogLevel slog.Level
 	switch level {
 	case gocb.LogError:
-		logrusLevel = logrus.ErrorLevel
+		slogLevel = slog.LevelError
 	case gocb.LogWarn:
-		logrusLevel = logrus.WarnLevel
+		slogLevel = slog.LevelWarn
 	case gocb.LogInfo:
-		logrusLevel = logrus.InfoLevel
+		slogLevel = slog.LevelInfo
 	case gocb.LogDebug:
-		logrusLevel = logrus.DebugLevel
-	case gocb.LogTrace:
-		logrusLevel = logrus.TraceLevel
-	case gocb.LogSched:
-		logrusLevel = logrus.TraceLevel
-	case gocb.LogMaxVerbosity:
-		logrusLevel = logrus.TraceLevel
+		slogLevel = slog.LevelDebug
+	default:
+		// LogTrace, LogSched, and LogMaxVerbosity
+		slogLevel = levelTrace
 	}
 
-	// Send the data to the logrus Logf function to make sure that it gets formatted correctly.
-	logger.logger.Logf(logrusLevel, format, v...)
+	// Skip the formatting work for messages that slog would discard.
+	ctx := context.Background()
+	if !l.logger.Enabled(ctx, slogLevel) {
+		return nil
+	}
+
+	l.logger.Log(ctx, slogLevel, fmt.Sprintf(format, v...))
 	return nil
 }
 
@@ -43,12 +50,11 @@ func (logger *MyLogrusLogger) Log(level gocb.LogLevel, offset int, format string
 
 func Example_customLogging() {
 	// #tag::creation[]
-	logger := logrus.New()
-	logger.SetFormatter(&logrus.JSONFormatter{})
-	logger.SetOutput(os.Stdout)
-	logger.SetLevel(logrus.DebugLevel)
+	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
+		Level: slog.LevelDebug,
+	}))
 
-	gocb.SetLogger(&MyLogrusLogger{
+	gocb.SetLogger(&MySlogLogger{
 		logger: logger,
 	})
 	// #end::creation[]
