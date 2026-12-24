@@ -311,7 +311,7 @@ include::{version-common}@sdk:shared:partial$client-settings-wan-profile.adoc[ta
 
 == Cloud Native Gateway
 
-Using the xref:howtos:managing-connections.adoc#cloud-native-gateway[Cloud Native Gateway] protocol (to connect to Couchbase Server running on xref:operator::concept-cloud-native-gateway.adoc[Couchbase Autonomous Operator] 2.6.1 or newer) should not need any changes to config.
+Using the xref:howtos:managing-connections.adoc#cloud-native-gateway[Cloud Native Gateway] protocol (to connect to Couchbase Server running on xref:operator::concept-cloud-native-gateway.adoc[Couchbase Kubernetes Operator] 2.6.1 or newer) should not need any changes to config.
 
 Cloud Native Gateway should not need any changes to config.
 Some settings will be ignored -- 
