@@ -81,3 +81,6 @@ The following properties can be configured:
 | `ManagementThreshold`  | 1 second | The threshold over which the request is taken into account for the management service.
 |====
 
+Couchbase Server has its own threshold for slow key-value operations.
+Each node logs the operations that take longer than that threshold in its `memcached.log` file.
+To change the threshold on a self-managed cluster, see xref:{version-server}@server:manage:manage-logging/manage-logging.adoc#adjust-threshold-slow-op-logging[Adjusting Threshold for Logging Slow Operations].
