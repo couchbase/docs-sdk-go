@@ -27,6 +27,75 @@ You can, of course, just log or print out the error as usual and the SDK will tr
 The type of operation will influence the type of the underlying error returned. 
 The primary error types are listed below, this is not an exhaustive list of the Go SDK error types.
 
+[#errors-by-operation]
+== Errors by Operation
+
+Any operation can return `ErrTimeout`.
+The error also matches `ErrUnambiguousTimeout` if the SDK is certain that the operation changed no data, and otherwise `ErrAmbiguousTimeout`.
+After you close the cluster, operations return `ErrShutdown`.
+
+The following table lists the other errors to expect from common operations:
+
+[cols="2,3"]
+|===
+| Operation | Errors
+
+| `Get`, `Touch`, `GetAndTouch`
+| `ErrDocumentNotFound`
+
+| `Exists`
+| None for a missing document: `Exists()` on the result is `false`
+
+| `Insert`
+| `ErrDocumentExists`, `ErrValueTooLarge`
+
+| `Upsert`
+| `ErrValueTooLarge`
+
+| `Replace`
+| `ErrDocumentNotFound`, `ErrCasMismatch`, `ErrValueTooLarge`
+
+| `Remove`
+| `ErrDocumentNotFound`, `ErrCasMismatch`
+
+| `GetAndLock`
+| `ErrDocumentNotFound`
+
+| `Unlock`
+| `ErrDocumentNotFound`, `ErrCasMismatch`, `ErrDocumentNotLocked`
+
+| `LookupIn`
+| `ErrDocumentNotFound`.
+For a missing path, `ContentAt` on the result returns `ErrPathNotFound`
+
+| `MutateIn`
+| `ErrDocumentNotFound`, `ErrPathNotFound`, `ErrPathExists`, `ErrPathMismatch`, `ErrValueInvalid`.
+A CAS value that does not match gives `ErrDocumentExists`
+
+| `Binary().Append`, `Binary().Prepend`
+| `ErrDocumentNotFound`, `ErrCasMismatch`
+
+| `Binary().Increment`, `Binary().Decrement` with a negative `Initial` value
+| `ErrDocumentNotFound`
+
+| Any write with a durability level
+| `ErrDurabilityImpossible`, `ErrDurabilityAmbiguous`
+
+| `Query`
+| `ErrParsingFailure`, `ErrPlanningFailure`, `ErrIndexNotFound`, `ErrAuthenticationFailure`, `ErrIndexFailure`.
+A missing keyspace gives `ErrIndexFailure`.
+Statements that change data: `ErrDocumentExists`, `ErrCasMismatch`
+
+| `AnalyticsQuery`
+| `ErrParsingFailure`, `ErrCompilationFailure`, `ErrDatasetNotFound`
+
+| `Search`
+| `ErrIndexNotFound`
+|===
+
+If another client has locked the document, the SDK retries a write or a `GetAndLock` until the lock ends or the operation times out.
+The retry reason in the timeout error is `KV_LOCKED`.
+
 == Key-Value Errors
 
 The KV Service exposes several common errors that can be encountered - both during development, and to be handled by the production app. Here we will cover some of the most common errors.
