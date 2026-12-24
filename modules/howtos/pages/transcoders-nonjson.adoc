@@ -54,6 +54,30 @@ This table summarizes that information, and this more concise form will be used 
 |JSON
 |===
 
+[#choosing-which-fields-to-store]
+=== Choosing Which Fields to Store
+
+To store some fields of a struct and leave out the rest, use the struct tags of the https://pkg.go.dev/encoding/json#Marshal[json package].
+The `json:"-"` tag always leaves a field out.
+The `omitempty` option leaves a field out when it's empty, such as an empty string or `0`.
+
+This struct always stores `username`, stores `email` when it has a value, and never stores `SessionID`:
+
+[source,go]
+----
+include::devguide:example$go/transcoding-fields_test.go[tag=stored-fields-type,indent=0]
+----
+
+Write the struct as usual:
+
+[source,go]
+----
+include::devguide:example$go/transcoding-fields_test.go[tag=stored-fields,indent=0]
+----
+
+When you replace a document, the new JSON becomes the whole document, so any field that you leave out is removed.
+To read or change some fields of a stored document, use xref:howtos:subdocument-operations.adoc[Sub-Document operations].
+
 == RawJSONTranscoder
 The RawJSONTranscoder provides the ability for the application to explicitly specify that the data they are storing or retrieving is JSON.
 This transcoder does not use a serializer, and always performs straight pass through of the data to the server.
