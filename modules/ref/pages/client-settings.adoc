@@ -15,6 +15,7 @@ In addition to this, as with SDK 2.0, the majority of these options can also be 
 
 These options specify the general configuration options for the client.
 
+[[Authenticator]]
 Name: *Authenticator*::
 +
 Default:  `nil`
@@ -23,6 +24,7 @@ Set this to the authenticator you wish to use to authenticate with the server.  
 options which are included in the SDK include the PasswordAuthenticator and
 CertificateAuthenticator.
 
+[[Username]]
 Name: *Username / Password*::
 +
 Default:  `nil` / `nil`
@@ -30,6 +32,7 @@ Default:  `nil` / `nil`
 Username and Password provide a shortcut to creating a PasswordAuthenticator which is
 then used as an Authenticator for connecting to the Cluster.
 
+[[Transcoder]]
 Name: *Transcoder*::
 +
 Default:  `JSONTranscoder{}`
@@ -38,6 +41,7 @@ Transcoder specifies the transcoding behaviour that is required of the applicati
 default this is configured as a JSONTranscoder, which will encode all values through the
 standard Go JSON marshalling facilities.
 
+[[RetryStrategy]]
 Name: *RetryStrategy*::
 +
 Default:  `BestEffortRetryStrategy{}`
@@ -47,6 +51,7 @@ a custom strategy is fairly advanced, the SDK ships with a best effort retry str
 out of the box (BestEffortRetryStrategy). This default will retry the operation until it
 either succeeds or the maximum request lifetime is reached.
 
+[[unordered_execution_enabled]]
 Name: *unordered_execution_enabled*::
 +
 Default:  `true`
@@ -66,6 +71,7 @@ By default the client will connect to Couchbase Server using an unencrypted conn
 If you are using the Enterprise Edition, it's possible to secure the connection using TLS
 by specifying these options in conjunction with a `couchbase://` connecting string scheme.
 
+[[SecurityConfig.TLSRootCAs]]
 Name: *TLSRootCAs*::
 +
 Default:  `nil`
@@ -73,6 +79,7 @@ Default:  `nil`
 TLSRootCAs enables the specification of the Root Certificate's to use when validating a
 server certificate on the client-side.
 
+[[SecurityConfig.TLSSkipVerify]]
 Name: *TLSSkipVerify*::
 +
 Default:  `false`
@@ -88,18 +95,21 @@ of Couchbase Server where strict validation was not possible.
 The Go SDK implements the ability to report when unexpected operation responses are received
 from the server.  This primarily occurs when an operation is timed out and later received.
 
+[[OrphanReporterConfig.Disabled]]
 Name: *Disabled*::
 +
 Default:  `false`
 +
 Specifies whether orphan reporting should be disabled.
 
+[[OrphanReporterConfig.ReportInterval]]
 Name: *ReportInterval*::
 +
 Default:  `10s`
 +
 Specifies the duration between reporting of orphaned responses.
 
+[[OrphanReporterConfig.SampleSize]]
 Name: *SampleSize*::
 +
 Default:  `10`
@@ -126,12 +136,14 @@ Connections to other nodes are not affected.
 That operation still fails.
 If the canary succeeds, the circuit closes and the counts go back to zero.
 
+[[CircuitBreakerConfig.Disabled]]
 Name: *Disabled*::
 +
 Default:  `false`
 +
 ...
 
+[[CircuitBreakerConfig.VolumeThreshold]]
 Name: *VolumeThreshold*::
 +
 Default:  `20`
@@ -139,6 +151,7 @@ Default:  `20`
 The volume threshold defines how many operations must be in the window before the
 threshold percentage can be meaningfully calculated.
 
+[[CircuitBreakerConfig.ErrorThresholdPercentage]]
 Name: *ErrorThresholdPercentage*::
 +
 Default:  `50`
@@ -146,12 +159,14 @@ Default:  `50`
 The percentage of operations in a window that may fail before the circuit is
 opened. The value is an integer in the range [0,100].
 
+[[CircuitBreakerConfig.SleepWindow]]
 Name: *SleepWindow*::
 +
 Default:  `5s`
 +
 The delay between when the circuit opens and when the canary is tried.
 
+[[CircuitBreakerConfig.RollingWindow]]
 Name: *RollingWindow*::
 +
 Default:  `1m`
@@ -159,6 +174,7 @@ Default:  `1m`
 How long the window is in which the number of failed ops are tracked in a rolling
 fashion.
 
+[[CircuitBreakerConfig.CanaryTimeout]]
 Name: *CanaryTimeout*::
 +
 Default:  `5s`
@@ -177,6 +193,7 @@ The connection protocol uses a separate queue per node, and thus avoids the main
 
 == Timeout Options
 
+[[TimeoutsConfig.ConnectTimeout]]
 Name: *ConnectTimeout*::
 +
 Default:  `10s`
@@ -186,6 +203,7 @@ timeout. If you feel the urge to change this value to something higher, there is
 good chance that your network is not properly set up. Connecting to the server should
 in practice not take longer than a second on a reasonably fast network.
 
+[[TimeoutsConfig.KVTimeout]]
 Name: *KVTimeout*::
 +
 Default:  `2.5s`
@@ -197,6 +215,7 @@ performed with enhanced durability requirements.
 +
 TIP: xref:concept-docs:durability-replication-failure-considerations.adoc#synchronous-writes[Durable Write operations] have their own timeout setting, `KVDurableTimeout`, see below.
 
+[[TimeoutsConfig.KVDurableTimeout]]
 Name: *KVDurableTimeout*::
 +
 Default: `10s`
@@ -207,6 +226,7 @@ Key/Value operations with enhanced durability requirements may take longer to co
 +
 WARNING: The `KVDurableTimeout` property is not part of the stable API and may change or be removed at any time.
 
+[[TimeoutsConfig.ViewTimeout]]
 Name: *ViewTimeout*::
 +
 Default:  `75s`
@@ -216,6 +236,7 @@ Note that it is set to such a high timeout compared to key/value since it can af
 hundreds or thousands of rows. Also, if there is a node failure during the request
 the internal cluster timeout is set to 60 seconds.
 
+[[TimeoutsConfig.QueryTimeout]]
 Name: *QueryTimeout*::
 +
 Default:  `75s`
@@ -224,6 +245,7 @@ The Query timeout is used on all {sqlpp_url}[{sqlpp} (formerly N1QL)] query oper
 timeout. Note that it is set to such a high timeout compared to key/value since it
 can affect hundreds or thousands of rows.
 
+[[TimeoutsConfig.AnalyticsTimeout]]
 Name: *AnalyticsTimeout*::
 +
 Default:  `75s`
@@ -232,6 +254,7 @@ The Analytics timeout is used on all Analytics query operations if not overridde
 a custom timeout. Note that it is set to such a high timeout compared to key/value
 since it can affect hundreds or thousands of rows.
 
+[[TimeoutsConfig.SearchTimeout]]
 Name: *SearchTimeout*::
 +
 Default:  `75s`
@@ -240,6 +263,7 @@ The Search timeout is used on all FTS operations if not overridden by a custom
 timeout. Note that it is set to such a high timeout compared to key/value since
 it can affect hundreds or thousands of rows.
 
+[[TimeoutsConfig.ManagementTimeout]]
 Name: *ManagementTimeout*::
 +
 Default:  `75s`
@@ -249,6 +273,7 @@ UserManager, CollectionManager, QueryIndexManager, etc.) if not overridden by a 
 timeout. The default is quite high because some operations (such as flushing a bucket,
 for example) might take a long time.
 
+[[server_wait_backoff]]
 Name: *server_wait_backoff*::
 +
 Default:  `5s`
@@ -261,6 +286,7 @@ Note, this can only be specified through the connection string.
 
 == IO Options
 
+[[IoConfig.DisableMutationTokens]]
 Name: *DisableMutationTokens*::
 +
 Default:  `false`
@@ -268,6 +294,7 @@ Default:  `false`
 This is an advanced option which will disable the inclusion of mutation tokens in operation
 responses from the server.  This should generally not be set.
 
+[[IoConfig.DisableServerDurations]]
 Name: *DisableServerDurations*::
 +
 Default:  `false`
@@ -275,6 +302,7 @@ Default:  `false`
 This is an advanced option which will disable the inclusion of server processing times in
 operation responses from the server.  This should generally not be set.
 
+[[max_perhost_http_connections]]
 Name: *max_perhost_http_connections*::
 +
 Default: `0` (unlimited)
