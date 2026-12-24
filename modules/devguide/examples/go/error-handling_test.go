@@ -108,8 +108,9 @@ func errCasMismatch(collection *gocb.Collection) {
 
 func errDurabilityAmbiguous(collection *gocb.Collection) {
 	// #tag::insert[]
-	var doInsert func(docId string, doc []byte, maxAttempts int) (string, error)
-	doInsert = func(docId string, doc []byte, maxAttempts int) (string, error) {
+	// Pass false for isRetry. The function passes true when it retries.
+	var doInsert func(docId string, doc []byte, maxAttempts int, isRetry bool) (string, error)
+	doInsert = func(docId string, doc []byte, maxAttempts int, isRetry bool) (string, error) {
 		_, err := collection.Insert(docId, doc, &gocb.InsertOptions{
 			DurabilityLevel: gocb.DurabilityLevelMajority,
 		})
@@ -118,7 +119,7 @@ func errDurabilityAmbiguous(collection *gocb.Collection) {
 				// The logic here is that if we failed to insert on the first attempt then
 				// it's a true error, otherwise we retried due to an ambiguous error, and
 				// it's ok to continue as the operation was actually successful.
-				if maxAttempts == 0 {
+				if !isRetry {
 					return "", err
 				}
 
@@ -128,13 +129,13 @@ func errDurabilityAmbiguous(collection *gocb.Collection) {
 					return "", err
 				}
 
-				return doInsert(docId, doc, maxAttempts-1)
+				return doInsert(docId, doc, maxAttempts-1, true)
 			} else if errors.Is(err, gocb.ErrTimeout) {
 				if maxAttempts == 0 {
 					return "", err
 				}
 
-				return doInsert(docId, doc, maxAttempts-1)
+				return doInsert(docId, doc, maxAttempts-1, true)
 			}
 
 			return "", err
@@ -147,15 +148,16 @@ func errDurabilityAmbiguous(collection *gocb.Collection) {
 
 func realWorldErrHandling(collection *gocb.Collection) {
 	// #tag::insert-real[]
-	var doInsertReal func(docId string, doc []byte, maxAttempts int, delay time.Duration) (string, error)
-	doInsertReal = func(docId string, doc []byte, maxAttempts int, delay time.Duration) (string, error) {
+	// Pass false for isRetry. The function passes true when it retries.
+	var doInsertReal func(docId string, doc []byte, maxAttempts int, delay time.Duration, isRetry bool) (string, error)
+	doInsertReal = func(docId string, doc []byte, maxAttempts int, delay time.Duration, isRetry bool) (string, error) {
 		_, err := collection.Insert(docId, doc, &gocb.InsertOptions{DurabilityLevel: gocb.DurabilityLevelMajority})
 		if err != nil {
 			if errors.Is(err, gocb.ErrDocumentExists) {
 				// The logic here is that if we failed to insert on the first attempt then
 				// it's a true error, otherwise we retried due to an ambiguous error, and
 				// it's ok to continue as the operation was actually successful.
-				if maxAttempts == 0 {
+				if !isRetry {
 					return "", err
 				}
 
@@ -176,7 +178,7 @@ func realWorldErrHandling(collection *gocb.Collection) {
 				}
 
 				time.Sleep(delay)
-				return doInsertReal(docId, doc, maxAttempts-1, delay*2)
+				return doInsertReal(docId, doc, maxAttempts-1, delay*2, true)
 			}
 
 			return "", err
