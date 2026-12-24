@@ -120,10 +120,12 @@ nodeA.example.com,nodeB.example.com
 
 .Connection string with two parameters
 ----
-127.0.0.1?io.networkResolution=external&timeout.kvTimeout=10s
+127.0.0.1?network=external&kv_timeout=10000
 ----
 
-The full list of recognized parameters is documented in the client settings reference.
+The xref:ref:client-settings.adoc[client settings reference] describes the settings.
+In the connection string, timeouts are in milliseconds, and their names are in lowercase with underscores.
+For example, `query_timeout=10000` sets `QueryTimeout` to 10 seconds.
 
 
 == Connection Lifecycle
