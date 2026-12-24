@@ -87,6 +87,9 @@ If no error is returned then the request succeeded and the result provides acces
 include::devguide:example$go/n1ql-query-simple_test.go[tag=results]
 ----
 
+If a query fails, the SDK returns an error, such as `ErrParsingFailure` or `ErrPlanningFailure`.
+For what each error means, see xref:ref:error-codes.adoc[].
+
 There are two places that row iteration can return errors - `result.Row` and `result.Err`.
 `result.Row` will return an `ErrNoResult` if it is called when there are no rows available.
 This call will also return an error if there are any json unmarshalling issues.
