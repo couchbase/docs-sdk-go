@@ -34,7 +34,7 @@ Therefore, where necessary, enforce document size limits in your application on 
 == Operating Modes
 
 The three modes in which compression can be used, “off”, “passive” and “active”, are per bucket configuration settings on the cluster.
-Depending on how it is set, the HELLO negotiation will fail or succeed.
+The mode sets how the server stores and returns documents.
 The `HELLO` flag for compression has the value `0x0a` and is defined as:
 
 ----
@@ -47,12 +47,12 @@ PROTOCOL_BINARY_FEATURE_SNAPPY = 0x0a
 | | *OFF* | *PASSIVE* | *ACTIVE*
 
 | Sending SNAPPY feature with HELLO
-| ignore
+| acknowledge
 | acknowledge
 | acknowledge
 
 | Sending compressed data when SNAPPY feature *enabled*
-| -
+| accept, and store uncompressed in memory
 | accept
 | accept
 
@@ -60,6 +60,11 @@ PROTOCOL_BINARY_FEATURE_SNAPPY = 0x0a
 | reject as invalid
 | reject as invalid
 | reject as invalid
+
+| Sending uncompressed data
+| accept, and store uncompressed in memory
+| accept, and store uncompressed in memory
+| accept, and might compress in the background
 
 | Receiving data which were previously compressed on the server
 | server inflates and sends plain data
