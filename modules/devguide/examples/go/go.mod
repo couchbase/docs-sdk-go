@@ -7,7 +7,6 @@ require (
 	github.com/couchbase/gocb/v2 v2.13.1
 	github.com/couchbase/gocbencryption/v2 v2.0.0
 	github.com/pquerna/ffjson v0.0.0-20190930134022-aa0246cd15f7
-	github.com/sirupsen/logrus v1.9.3
 	github.com/tinylib/msgp v1.1.9
 	go.opentelemetry.io/otel v1.47.0
 	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.40.0

@@ -7,7 +7,8 @@
 
 The Go SDK offers simple logging of library internals to help debug issues.
 Logging may be configured on a global library-level basis.
-*Note that the logging API is subject to change*.
+The logging API is _Committed_, the most stable of the xref:project-docs:compatibility.adoc#interface-stability[interface stability levels].
+The content and format of the log messages are not part of the API, and may change between releases.
 
 You can configure logging using the `gocb.SetLogger`, which accepts an implementation of [.api]`gocb.Logger`.
 The SDK comes with two built-in `Logger` implementations, which can be instantiated using the following _methods_:
@@ -70,26 +71,28 @@ Once the SDK writes the logs with the tags to a file, you can then use the xref:
 == Using your own Logger
 
 Sometimes you want to use your own logger with the SDK.
-You might want your logging to use a popular logging framework such as logrus.
-In the following examples we show to use the SDK with a logrus logger:
+The following examples show how to send the SDK's log messages to https://pkg.go.dev/log/slog[`log/slog`^], the structured logging package in the Go standard library.
+The same approach works for other logging libraries.
 
-First we need to create our own logger that wraps the logrus logger.
-The logrus `Log`/`Logf` functions don't quite match the gocb logging interface and the log levels are slightly different.
-This means that we need to do a bit of marshalling to get the data into a set of parameters that logrus can use.
+First, create a type that implements the `gocb.Logger` interface and wraps a `slog.Logger`.
+The `gocb` and `slog` log levels are slightly different, so the wrapper maps one to the other.
+The SDK has levels that are more detailed than Debug, such as Trace, and the wrapper maps these to a custom `slog` level below Debug.
 
 [source,golang,indent=0]
 ----
 include::devguide:example$go/custom-logging_test.go[tag=loggerwrapper]
 ----
 
-Next we need to create a logrus logger instance, wrap it in our own logger and then pass it to gocb:
+Next, create a `slog.Logger` that writes JSON to standard output, wrap it in your own logger, and pass it to `gocb.SetLogger`:
 
 [source,golang,indent=0]
 ----
 include::devguide:example$go/custom-logging_test.go[tag=creation]
 ----
 
-Now all of the gocb logging output will go through our logger and be outputted to stdout (e.g. the terminal) in JSON.
+All of the SDK's log messages at Debug level and above now go through your logger to standard output, as JSON.
+To include the more detailed messages, set `Level` to `levelTrace`.
+In the output, `slog` labels them `DEBUG-4`.
 
 
 
