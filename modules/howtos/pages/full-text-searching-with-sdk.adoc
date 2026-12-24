@@ -74,6 +74,18 @@ For information about pagination in Search responses, see xref:server:fts:fts-se
 ====
 
 
+[#match-operator]
+=== Match Operator
+
+A match query for more than one word finds documents that contain any of the words.
+To find only documents that contain all of them, set the operator to `search.MatchOperatorAnd`.
+The words can be in any order.
+
+[source,go,indent=0]
+----
+include::devguide:example$go/search_test.go[tag=matchoperator]
+----
+
 == Working with Results
 
 The result of a search query has three components: rows, facets, and metdata. 
@@ -102,7 +114,19 @@ Facets can only be accessed once all the rows have been iterated.
 include::devguide:example$go/search_test.go[tag=iteratingfacets]
 ----
 
+[#locations]
+=== Locations
 
+To find out where each match is, set `IncludeLocations: true`.
+Each row's `Locations` then gives the field, the term, its position, and its start and end offsets in bytes.
+
+[source,go,indent=0]
+----
+include::devguide:example$go/search_test.go[tag=locations]
+----
+
+TIP: To get locations, the index must include term vectors for the field.
+If you're not getting the results you expect, check the index definition.
 
 == Scoped vs Global Indexes
 The Search APIs exist at both the `Cluster` and `Scope` levels.
