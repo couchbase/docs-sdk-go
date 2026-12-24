@@ -24,7 +24,8 @@ func Example_queryIndexManager() {
 		panic(err)
 	}
 
-	queryIndexMgr := cluster.QueryIndexes()
+	collection := cluster.Bucket("travel-sample").Scope("tenant_agent_01").Collection("users")
+	queryIndexMgr := collection.QueryIndexes()
 	// end::creating-index-mgr[]
 
 	primaryIndex(queryIndexMgr)
@@ -33,13 +34,11 @@ func Example_queryIndexManager() {
 	dropPrimaryAndSecondaryIndex(queryIndexMgr)
 }
 
-func primaryIndex(queryIndexMgr *gocb.QueryIndexManager) {
+func primaryIndex(queryIndexMgr *gocb.CollectionQueryIndexManager) {
 	fmt.Println("Example - [primary]")
 	// tag::primary[]
-	if err := queryIndexMgr.CreatePrimaryIndex("travel-sample",
+	if err := queryIndexMgr.CreatePrimaryIndex(
 		&gocb.CreatePrimaryQueryIndexOptions{
-			ScopeName:      "tenant_agent_01",
-			CollectionName: "users",
 			// Set this if you wish to use a custom name
 			// CustomName: "custom_name",
 			IgnoreIfExists: true,
@@ -54,15 +53,10 @@ func primaryIndex(queryIndexMgr *gocb.QueryIndexManager) {
 	// end::primary[]
 }
 
-func secondaryIndex(queryIndexMgr *gocb.QueryIndexManager) {
+func secondaryIndex(queryIndexMgr *gocb.CollectionQueryIndexManager) {
 	fmt.Println("\nExample - [secondary]")
 	// tag::secondary[]
-	if err := queryIndexMgr.CreateIndex("travel-sample", "tenant_agent_01_users_email", []string{"preferred_email"},
-		&gocb.CreateQueryIndexOptions{
-			ScopeName:      "tenant_agent_01",
-			CollectionName: "users",
-		},
-	); err != nil {
+	if err := queryIndexMgr.CreateIndex("tenant_agent_01_users_email", []string{"preferred_email"}, nil); err != nil {
 		if errors.Is(err, gocb.ErrIndexExists) {
 			fmt.Println("Index already exists")
 		} else {
@@ -72,15 +66,13 @@ func secondaryIndex(queryIndexMgr *gocb.QueryIndexManager) {
 	// end::secondary[]
 }
 
-func deferAndWatchIndex(queryIndexMgr *gocb.QueryIndexManager) {
+func deferAndWatchIndex(queryIndexMgr *gocb.CollectionQueryIndexManager) {
 	fmt.Println("\nExample - [defer-indexes]")
 	// tag::defer-indexes[]
 	// Create a deferred index
-	if err := queryIndexMgr.CreateIndex("travel-sample", "tenant_agent_01_users_phone", []string{"preferred_phone"},
+	if err := queryIndexMgr.CreateIndex("tenant_agent_01_users_phone", []string{"preferred_phone"},
 		&gocb.CreateQueryIndexOptions{
-			ScopeName:      "tenant_agent_01",
-			CollectionName: "users",
-			Deferred:       true,
+			Deferred: true,
 		},
 	); err != nil {
 		if errors.Is(err, gocb.ErrIndexExists) {
@@ -91,48 +83,28 @@ func deferAndWatchIndex(queryIndexMgr *gocb.QueryIndexManager) {
 	}
 
 	// Build any deferred indexes within `travel-sample`.tenant_agent_01.users
-	indexesToBuild, err := queryIndexMgr.BuildDeferredIndexes("travel-sample",
-		&gocb.BuildDeferredQueryIndexOptions{
-			ScopeName:      "tenant_agent_01",
-			CollectionName: "users",
-		},
-	)
+	indexesToBuild, err := queryIndexMgr.BuildDeferredIndexes(nil)
 	if err != nil {
 		panic(err)
 	}
 
 	// Wait for indexes to come online
-	if err = queryIndexMgr.WatchIndexes("travel-sample", indexesToBuild, time.Duration(30*time.Second),
-		&gocb.WatchQueryIndexOptions{
-			ScopeName:      "tenant_agent_01",
-			CollectionName: "users",
-		},
-	); err != nil {
+	if err = queryIndexMgr.WatchIndexes(indexesToBuild, time.Duration(30*time.Second), nil); err != nil {
 		panic(err)
 	}
 	// end::defer-indexes[]
 }
 
-func dropPrimaryAndSecondaryIndex(queryIndexMgr *gocb.QueryIndexManager) {
+func dropPrimaryAndSecondaryIndex(queryIndexMgr *gocb.CollectionQueryIndexManager) {
 	fmt.Println("\nExample - [drop-primary-or-secondary-index]")
 	// tag::drop-primary-or-secondary-index[]
 	// Drop a primary index
-	if err := queryIndexMgr.DropPrimaryIndex("travel-sample",
-		&gocb.DropPrimaryQueryIndexOptions{
-			ScopeName:      "tenant_agent_01",
-			CollectionName: "users",
-		},
-	); err != nil {
+	if err := queryIndexMgr.DropPrimaryIndex(nil); err != nil {
 		panic(err)
 	}
 
 	// Drop a secondary index
-	if err := queryIndexMgr.DropIndex("travel-sample", "tenant_agent_01_users_email",
-		&gocb.DropQueryIndexOptions{
-			ScopeName:      "tenant_agent_01",
-			CollectionName: "users",
-		},
-	); err != nil {
+	if err := queryIndexMgr.DropIndex("tenant_agent_01_users_email", nil); err != nil {
 		panic(err)
 	}
 	// end::drop-primary-or-secondary-index[]
