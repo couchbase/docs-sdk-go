@@ -37,9 +37,9 @@ and in the https://pkg.go.dev/github.com/couchbase/gocb/v2#CollectionQueryIndexM
 After familiarizing yourself with the basics on how the {sqlpp} query language works and how to query it from the UI you can use it from the Go SDK.
 Here's a complete example of doing an query and handling the results:
 
-[source,golang,indent=0]
+[source,golang]
 ----
-include::devguide:example$go/query_test.go[tag=simple]
+include::devguide:example$go/query_test.go[tag=simple,indent=0]
 ----
 
 NOTE: When using a Couchbase version < 6.5 you must create a valid Bucket connection using `cluster.Bucket(name)` before you can use {sqlpp}.
@@ -60,16 +60,16 @@ Note that both parameters and options are optional.
 
 The first example shows how to provide them by name:
 
-[source,golang,indent=0]
+[source,golang]
 ----
-include::devguide:example$go/n1ql-query-named-placeholders_test.go[tag=named-params]
+include::devguide:example$go/n1ql-query-named-placeholders_test.go[tag=named-params,indent=0]
 ----
 
 The second example by position:
 
-[source,golang,indent=0]
+[source,golang]
 ----
-include::devguide:example$go/n1ql-query-positional-placeholders_test.go[tag=pos-params]
+include::devguide:example$go/n1ql-query-positional-placeholders_test.go[tag=pos-params,indent=0]
 ----
 
 // The complete code for this page's example can be found at xref:[??]
@@ -82,9 +82,9 @@ If you put it in an unsupported place the server will respond with a `ErrPlannin
 When performing a query, the response you receive is a `QueryResult`.
 If no error is returned then the request succeeded and the result provides access to both the rows returned and also associated `QueryMetaData`.
 
-[source,golang,indent=0]
+[source,golang]
 ----
-include::devguide:example$go/n1ql-query-simple_test.go[tag=results]
+include::devguide:example$go/n1ql-query-simple_test.go[tag=results,indent=0]
 ----
 
 There are two places that row iteration can return errors - `result.Row` and `result.Err`.
@@ -94,9 +94,9 @@ This call will also return an error if there are any json unmarshalling issues.
 
 If you only expect a single result or only want to use the first result in a resultset then you can use `One` (note: this function will iterate any remaining rows in the resultset so can only be called once and should only be used on small resultsets):
 
-[source,golang,indent=0]
+[source,golang]
 ----
-include::devguide:example$go/n1ql-query-one_test.go[tag=one]
+include::devguide:example$go/n1ql-query-one_test.go[tag=one,indent=0]
 ----
 
 The `QueryMetaData` provides insight into some basic profiling/timing information as well as information like the `ClientContextID`.
@@ -117,9 +117,9 @@ The `MetaData()` call can only be made once all the query rows have been iterate
 
 For example, here is how you can print the `executionTime` of a query:
 
-[source,golang,indent=0]
+[source,golang]
 ----
-include::devguide:example$go/n1ql-query-metrics_test.go[tag=metrics]
+include::devguide:example$go/n1ql-query-metrics_test.go[tag=metrics,indent=0]
 ----
 
 == Query Options
@@ -156,9 +156,9 @@ By default, the query engine will return whatever is currently in the index at t
 If you need to include everything that has just been written, a different scan consistency must be chosen.
 If `QueryScanConsistencyRequestPlus` is chosen, it will likely take a bit longer to return the results but the query engine will make sure that it is as up-to-date as possible.
 
-[source,golang,indent=0]
+[source,golang]
 ----
-include::devguide:example$go/n1ql-query-consistency_test.go[tag=consistency]
+include::devguide:example$go/n1ql-query-consistency_test.go[tag=consistency,indent=0]
 ----
 
 // Due to https://issues.couchbase.com/browse/MB-46876 this section won’t work with named scopes and collections,
@@ -169,9 +169,9 @@ You can also use `ConsistentWith MutationState` for a more narrowed-down scan co
 Construct the `MutationState` from individual `MutationToken`s that are returned from KV `MutationResult`s to make sure at least those mutations are visible.
 Depending on the index update rate this might provide a speedier response.
 
-[source,golang,indent=0]
+[source,golang]
 ----
-include::devguide:example$go/n1ql-query-consistentwith_test.go[tag=consistentwith]
+include::devguide:example$go/n1ql-query-consistentwith_test.go[tag=consistentwith,indent=0]
 ----
 ////
 
@@ -193,9 +193,9 @@ The query engine will ensure that actually no data is mutated when parsing and p
 Use the `Timeout` option to set how long the SDK waits for a query.
 If you don't set it, the SDK uses the xref:ref:client-settings.adoc#timeout-options[Query Timeout] client setting, which is 75 seconds by default.
 
-[source,golang,indent=0]
+[source,golang]
 ----
-include::devguide:example$go/n1ql-query-timeout_test.go[tag=timeout]
+include::devguide:example$go/n1ql-query-timeout_test.go[tag=timeout,indent=0]
 ----
 
 When the time runs out, the SDK returns a timeout error.
@@ -213,9 +213,9 @@ It takes the statement as a required argument, and then allows additional option
 The code snippet below shows how to run a simple query to fetch 10 random rows from travel-sample and print the results,
 the assumption is that the `airline` collection exists within a scope `inventory`.
 
-[source,golang,indent=0]
+[source,golang]
 ----
-include::devguide:example$go/query_test.go[tag=simple-named-scope]
+include::devguide:example$go/query_test.go[tag=simple-named-scope,indent=0]
 ----
 
 A complete list of `QueryOptions` can be found in the https://pkg.go.dev/github.com/couchbase/gocb/v2#Scope.Query[API docs].
