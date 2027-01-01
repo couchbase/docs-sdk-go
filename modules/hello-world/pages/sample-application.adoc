@@ -21,7 +21,7 @@ After you have loaded the travel-sample bucket in your database, you can run thi
 
 . How to create, read, update, and delete documents using xref:howto:kv-operations[Key-Value operations].
 KV operations are unique to Couchbase and provide super fast (under millisecond) operations.
-. How to write simple parametrized xref:howtos:n1ql-queries-with-sdk.html[{sqlpp} queries] using the built-in travel-sample bucket.
+. How to write simple parametrized xref:howtos:n1ql-queries-with-sdk.adoc[{sqlpp} queries] using the built-in travel-sample bucket.
 
 This documentation -- and a number of other useful developer tutorials --
 can be found on the https://developer.couchbase.com/tutorial-quickstart-golang-gin-gonic/[Couchbase Developer Portal].
