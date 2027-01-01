@@ -173,6 +173,7 @@ The query service provides an array of options to customize your query. The foll
 | `ScanCap uint32` | Specifies a maximum cap on the query scan size.
 | `ScanConsistency QueryScanConsistency` | Sets a different scan consistency for this query.
 | `Timeout time.Duration` | Sets how long the SDK waits for this query. The default is the `QueryTimeout` client setting.
+| `UseReplica QueryUseReplicaLevel` | Allows the query to read documents from replicas when the active copy is unavailable. If you do not set it, the cluster's setting applies.
 |====
 
 NOTE: Unlike other SDKs the Go SDK defaults to sending queries as https://docs.couchbase.com/server/current/guides/prep-statements.html[prepared statements].
@@ -230,6 +231,19 @@ When the time runs out, the SDK returns a timeout error.
 If the query is marked as readonly, this is an `ErrUnambiguousTimeout`, and no data was changed.
 For any other query it can be an `ErrAmbiguousTimeout`, which means the statement might have changed data.
 Check the data before you run the statement again.
+
+=== Read from Replica
+
+include::{version-common}@sdk:shared:partial$query-read-from-replica.adoc[tag=intro]
+
+[source,golang]
+----
+include::devguide:example$go/n1ql-query-use-replica_test.go[tag=use-replica,indent=0]
+----
+
+include::{version-common}@sdk:shared:partial$query-read-from-replica.adoc[tag=details]
+
+If the cluster runs a version earlier than Couchbase Server 7.6, the SDK returns an `ErrFeatureNotAvailable`.
 
 
 == Querying at Scope Level
