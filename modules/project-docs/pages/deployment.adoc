@@ -1,5 +1,6 @@
 = Deployment
 :page-toclevels: 2
+:page-partial:
 :description: Transition from dev environment to prod, and keep up with the latest fixes.
 
 
