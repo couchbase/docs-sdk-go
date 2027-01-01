@@ -209,13 +209,13 @@ See a fuller list, with Vector properties, in the xref:cloud:search:search-reque
 === Vector Query
 
 * xref:server:vector-index:vectors-and-indexes-overview.adoc[Vector Query for AI Apps docs (self-managed Couchbase Server)].
-* xref:cloud::vector-index/vectors-and-indexes-overview.adoc[Vector Query for AI Apps docs (Capella DBaaS)]
+* xref:cloud:vector-index:vectors-and-indexes-overview.adoc[Vector Query for AI Apps docs (Capella DBaaS)]
 // * Vector GSI Query is just like any other query from the SDK to the Query service: https://docs.couchbase.com/sdk-api/couchbase-net-client/api/Couchbase.Search.Queries.Vector.VectorQuery.html[Go SDK API Reference].
 
 === Vector Search
 
 * xref:server:vector-search:vector-search.adoc[Vector Search for AI Apps docs (self-managed Couchbase Server)]
-* xref:cloud::vector-search:vector-search.adoc[Vector Search for AI Apps docs (Capella DBaaS)]
+* xref:cloud:vector-search:vector-search.adoc[Vector Search for AI Apps docs (Capella DBaaS)]
 * Vector Search in the https://pkg.go.dev/github.com/couchbase/gocb/v2#SearchRequest.VectorSearch[Go API reference].
 // * https://developer.couchbase.com/tutorial-python-langchain-pdf-chat
 
