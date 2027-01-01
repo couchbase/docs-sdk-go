@@ -41,6 +41,25 @@ include::devguide:example$go/connecting-cca_test.go[tag=certconnect]
 ----
 
 
+include::{version-common}@sdk:shared:partial$auth-overview.adoc[tag=jwt-auth]
+
+[source,golang]
+----
+include::devguide:example$go/connecting-jwt_test.go[tag=jwt-connect,indent=0]
+----
+
+Pass a pointer, `&gocb.JWTAuthenticator{}`, both when you connect and when you set a new token.
+
+NOTE: `JWTAuthenticator` has an interface stability of xref:project-docs:compatibility.adoc#interface-stability[Uncommitted], so it may change in a later release.
+
+include::{version-common}@sdk:shared:partial$auth-overview.adoc[tag=jwt-refresh]
+
+[source,golang]
+----
+include::devguide:example$go/connecting-jwt_test.go[tag=jwt-refresh,indent=0]
+----
+
+
 include::{version-common}@sdk:shared:partial$auth-overview.adoc[tag=ldap]
 
 [source,golang,indent=0]
