@@ -142,7 +142,7 @@ The following table covers possible exceptions, and gives the version of the {na
 * xref:cloud::index.adoc[Capella] -- Database as a Service
 * xref:{version-server}@server:install:get-started.adoc[Self-managed Couchbase Server]:
 ** xref:{version-server}@server:install:getting-started-docker.adoc[Docker Install]
-** xref:operator::overview.adoc[Couchbase Autonomous Operator]
+** xref:operator::overview.adoc[Couchbase Kubernetes Operator]
 *** xref:operator::install-kubernetes.adoc[Kubernetes]
 *** xref:operator::install-openshift.adoc[Openshift]
 ** xref:{version-server}server:cloud:couchbase-cloud-deployment.adoc[Cloud Marketplace]:
