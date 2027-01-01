@@ -145,7 +145,7 @@ The following table covers possible exceptions, and gives the version of the {na
 ** xref:operator::overview.adoc[Couchbase Autonomous Operator]
 *** xref:operator::install-kubernetes.adoc[Kubernetes]
 *** xref:operator::install-openshift.adoc[Openshift]
-** xref:{version-server}server:cloud:couchbase-cloud-deployment.adoc[Cloud Marketplace]:
+** xref:{version-server}@server:cloud:couchbase-cloud-deployment.adoc[Cloud Marketplace]:
 *** xref:{version-server}@server:cloud:couchbase-aws-marketplace.adoc[AWS Marketplace]
 *** xref:{version-server}@server:cloud:couchbase-azure-marketplace.adoc[Azure Marketplace]
 *** xref:{version-server}@server:cloud:couchbase-gcp-cloud-launcher.adoc[GCP Marketplace]
