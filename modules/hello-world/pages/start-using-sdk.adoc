@@ -66,7 +66,7 @@ Install Couchbase Server locally, or in your private Cloud:
 * xref:operator::overview.adoc[Couchbase Autonomous Operator]
 ** xref:operator::install-kubernetes.adoc[Kubernetes]
 ** xref:operator::install-openshift.adoc[Openshift]
-* xref:{version-server}server:cloud:couchbase-cloud-deployment.adoc[Cloud Marketplace]:
+* xref:{version-server}@server:cloud:couchbase-cloud-deployment.adoc[Cloud Marketplace]:
 ** xref:{version-server}@server:cloud:couchbase-aws-marketplace.adoc[AWS Marketplace]
 ** xref:{version-server}@server:cloud:couchbase-azure-marketplace.adoc[Azure Marketplace]
 ** xref:{version-server}@server:cloud:couchbase-gcp-cloud-launcher.adoc[GCP Marketplace]
@@ -109,7 +109,7 @@ In production, Couchbase strongly recommends setting up users with more granular
 Self-Managed Couchbase Server::
 +
 --
-* xref:{version-server}@server:getting-started/do-a-quick-install.adoc[Couchbase Server] is installed and accessible locally.
+* xref:{version-server}@server:getting-started:do-a-quick-install.adoc[Couchbase Server] is installed and accessible locally.
 
 * You have created your own bucket, or loaded the Travel Sample dataset using the xref:{version-server}@server:manage:manage-settings/install-sample-buckets.adoc#install-sample-buckets-with-the-ui[Web interface].
 To create your own bucket, scopes, and collections with the {name-sdk}, see xref:howtos:provisioning-cluster-resources.adoc[Provisioning Cluster Resources].
