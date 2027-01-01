@@ -21,6 +21,8 @@
 [abstract]
 {description}
 
+include::{version-common}@sdk:shared:partial$start-using-sdk.adoc[tag=learn]
+
 Couchbase has a simple interface for creating and modifying records in a document, 
 based upon the *collection* into which the documents are organized.
 You can read more about data modeling <<data-modeling,below>>, 
