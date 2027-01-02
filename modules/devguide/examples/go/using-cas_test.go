@@ -28,7 +28,7 @@ func Example_usingCas() {
 		panic(err)
 	}
 
-	_, err = collection.Upsert("userID", user{visitCount: 0}, nil)
+	_, err = collection.Upsert("userID", user{VisitCount: 0}, nil)
 	if err != nil {
 		panic(err)
 	}
@@ -41,7 +41,7 @@ func Example_usingCas() {
 
 // #tag::handlingerrors[]
 type user struct {
-	visitCount int
+	VisitCount int `json:"visitCount"`
 }
 
 func replaceWithCas(collection *gocb.Collection, userID string) {
@@ -59,7 +59,7 @@ func replaceWithCas(collection *gocb.Collection, userID string) {
 		if err != nil {
 			panic(err)
 		}
-		userDoc.visitCount++
+		userDoc.VisitCount++
 
 		// Attempt to replace the document using CAS
 		_, err = collection.Replace(userID, userDoc, &gocb.ReplaceOptions{
