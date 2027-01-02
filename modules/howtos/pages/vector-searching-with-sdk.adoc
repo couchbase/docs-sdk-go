@@ -50,6 +50,30 @@ In particular, you will need to xref:server:vector-index:hyperscale-filter.adoc#
 
 
 
+[#create-vector-index-rabitq]
+=== Create a Vector Index With RaBitQ
+
+RaBitQ is a binary quantization method that can reduce the memory and storage that a vector index uses.
+It requires Couchbase Server 8.5 or later, or a Capella cluster running Server 8.5 or later.
+
+To use RaBitQ, set it in the `description` parameter when you create the index.
+This example uses the {name-sdk} Query API to create a Hyperscale index on the xref:server:vector-index:hyperscale-vector-index.adoc#prerequisites[`vector-sample` data]:
+
+.Create a Hyperscale Index With RaBitQ
+[source,go,indent=0]
+----
+include::devguide:example$go/n1ql-query-vector_test.go[tag=vector-index-rabitq]
+----
+
+`RaBitQ` uses 1 bit per dimension.
+To use more bits, add a number up to `9`, such as `IVF,RaBitQ4`.
+
+To create a Composite index with RaBitQ, use a `CREATE INDEX` statement with a `VECTOR` key and the same `WITH` parameters.
+See xref:server:vector-index:composite-vector-index.adoc#create-index[Create a Composite Vector Index].
+
+For help with choosing a setting, see xref:server:vector-index:binary-quantization.adoc[Binary Quantization with RaBitQ].
+
+
 === Examples
 
 The xref:server:vector-index:vectors-and-indexes-overview.adoc[] pages contain examples using both hyperscale and compound indexes.
